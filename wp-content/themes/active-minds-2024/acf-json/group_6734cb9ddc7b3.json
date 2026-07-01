@@ -1,0 +1,72 @@
+{
+    "key": "group_6734cb9ddc7b3",
+    "title": "Helper\/Square Shape (No Tab)",
+    "fields": [
+        {
+            "key": "field_6734cb9de12a9",
+            "label": "Square Shape",
+            "name": "square_shape",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "All icons can be previewed in your design system.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "3-stars": "3-stars",
+                "amplify": "amplify",
+                "bubbles": "bubbles",
+                "check": "check",
+                "circle": "circle",
+                "cloud": "cloud",
+                "down-arrow": "down-arrow",
+                "emphasis": "emphasis",
+                "exclamation": "exclamation",
+                "lightning-bolt": "lightning-bolt",
+                "paperclip": "paperclip",
+                "pop": "pop",
+                "question": "question",
+                "quotes": "quotes",
+                "rainbow": "rainbow",
+                "rays": "rays",
+                "save": "save",
+                "star": "star",
+                "swirl": "swirl",
+                "triangles": "triangles",
+                "up-arrow": "up-arrow",
+                "vertical-zigzag": "vertical-zigzag"
+            },
+            "default_value": "3-stars",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "allow_in_bindings": 1,
+            "ui": 1,
+            "ajax": 0,
+            "placeholder": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "post"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": false,
+    "description": "Manages content container width for given components",
+    "show_in_rest": 0,
+    "modified": 1731519828
+}

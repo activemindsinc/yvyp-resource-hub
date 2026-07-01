@@ -1,0 +1,40 @@
+{# This file is not intended to be used on its own but is a part of the shared/common functionality of cards #}
+{% if card.variant != 'img-rect' %}
+    {% if card.is_linked and not card.content.show_read_more %}<a class="link link-card link-shared-content" href="{{ card.link.url }}" target="{{ card.link.target }}">{% endif %}
+
+    <h{{ card.heading.level }} class="typo-titleMD {{ card.heading.color_class }} pb-xs ignore-in-content-outline">
+        {{ card.heading.text }}
+    </h{{ card.heading.level }}>
+
+    {% if card.is_linked and not card.content.show_read_more %}</a>{% endif %}
+{% endif %}
+
+{% if card.content.show_read_more %}
+    <div class="expandable-text">
+        <div
+            class="{{ card.content.classes }} expandable-text--content transition-all duration-300 ease-in-out line-clamp-3"
+        >
+            {{ card.content.content }}
+        </div>
+        <button
+            class="expandable-text--button text-left pt-xs typo-titleXS text-gray"
+            aria-expanded="false"
+        >
+            <span class="read-more underline underline-offset-[2px] hover:underline-offset-[4px] transition-all duration-300 ease-in-out">{{ __('Read More +', 'am2024') }}</span>
+            <span class="read-less hidden opacity-50 underline underline-offset-[2px] hover:underline-offset-[4px] transition-all duration-300 ease-in-out">{{ __('Read Less -', 'am2024') }}</span>
+        </button>
+    </div>
+{% else %}
+    <div class="{{ card.content.classes }}">{{ card.content.content }}</div>
+{% endif %}
+
+{% if card.is_linked and not card.content.show_read_more %}
+    <footer class="pt-sm">
+        {{ get_component('cta/button', 'sm', {
+            btn: {
+                color_classes: card.btn_color_classes,
+                link: card.link,
+            }
+        }) }}
+    </footer>
+{% endif %}

@@ -1,0 +1,122 @@
+{
+    "key": "group_670738bac29ab",
+    "title": "Helper\/Container - Default Narrow",
+    "fields": [
+        {
+            "key": "field_670738bac87bc",
+            "label": "Container",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "left",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_670738bac8c2c",
+            "label": "Container",
+            "name": "container",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "Note that not all components support this behavior, but the settings may still appear as the variant selector cannot conditionally load\/unload cloned fields, such as the container settings.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_670738bacca85",
+                    "label": "Width",
+                    "name": "width",
+                    "aria-label": "",
+                    "type": "radio",
+                    "instructions": "Specify how this component should be displayed on the grid for large screens. Smaller screens will automatically scale to 12-columns.",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "narrow": "Narrow (8-col)",
+                        "wide": "Wide (12-col)"
+                    },
+                    "default_value": "narrow",
+                    "return_format": "value",
+                    "allow_null": 0,
+                    "other_choice": 0,
+                    "allow_in_bindings": 1,
+                    "layout": "horizontal",
+                    "save_other_choice": 0
+                },
+                {
+                    "key": "field_670738dfb4e5d",
+                    "label": "Alignment",
+                    "name": "alignment",
+                    "aria-label": "",
+                    "type": "radio",
+                    "instructions": "Select the alignment for the narrow display",
+                    "required": 1,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_670738bacca85",
+                                "operator": "==",
+                                "value": "narrow"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "left": "Left",
+                        "middle": "Middle",
+                        "right": "Right"
+                    },
+                    "default_value": "middle",
+                    "return_format": "value",
+                    "allow_null": 0,
+                    "other_choice": 0,
+                    "allow_in_bindings": 1,
+                    "layout": "horizontal",
+                    "save_other_choice": 0
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "post"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": false,
+    "description": "Manages content container width for given components",
+    "show_in_rest": 0,
+    "modified": 1744637721
+}

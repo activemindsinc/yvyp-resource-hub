@@ -1,0 +1,209 @@
+/*
+ This file is NOT managed by tailwind.
+ This is a manual, cherry-picked selection of styles that need to be inserted globally into WP Admin
+ We don't want to load all theme styles here because it'll impact the display in unintended ways
+ */
+
+#edittag {
+    max-width: 100% !important;
+}
+
+.component-preview {
+    max-width: 100%;
+    height: auto;
+}
+
+.color-square {
+    position: relative;
+    top: 2px;
+    margin-right: 10px;
+    display: inline-block;
+    height: 20px;
+    width: 20px;
+    border: 1px solid #000;
+}
+
+.bg-black {
+    background: #000;
+}
+
+.bg-gray {
+    background: #333;
+}
+
+.bg-white {
+    background: #fff;
+}
+
+.bg-transparent {
+    background: transparent;
+}
+
+.bg-blue,
+.bg-blue-dark {
+    background: #143D75;
+}
+
+.bg-blue-dark\/85 {
+    background: rgba(20, 61, 117, 0.85)
+;
+}
+
+.bg-blue-medium {
+    background: #487ABD;
+}
+
+.bg-blue-light {
+    background: #DCEBF9;
+}
+
+.bg-blue-light\/85 {
+    background: rgba(220, 235, 249, 0.85);
+}
+
+.bg-blue-light\/50 {
+    background: #DCEBF980;
+}
+
+.bg-green,
+.bg-green-dark {
+    background: #A6BC09;
+}
+
+.bg-green-medium {
+    background: #C8E848;
+}
+
+.bg-green-light {
+    background: #CBE98C;
+}
+
+.bg-green-light\/85 {
+    background: rgba(203, 233, 140, 0.85);
+}
+
+.bg-green-light\/50 {
+    background: #CBE98C80;
+}
+
+
+
+.typo-titleXL {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 32px;
+    line-height: 120%;
+    letter-spacing: 1%;
+}
+
+@media (min-width: 1024px) {
+    .typo-titleXL {
+        font-size: 48px;
+        line-height: 120%;
+        letter-spacing: 0.48px;
+    }
+}
+
+.typo-titleLG {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 26px;
+    line-height: 120%;
+    letter-spacing: 1%;
+}
+
+@media (min-width: 1024px) {
+    .typo-titleLG {
+        font-size: 38px;
+        line-height: 120%;
+    }
+}
+
+.typo-titleMD {
+    font-family: "Georama", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
+    font-size: 22px;
+    line-height: 120%;
+    letter-spacing: 1%;
+}
+
+@media (min-width: 1024px) {
+    .typo-titleMD {
+        font-size: 30px;
+        line-height: 120%;
+    }
+}
+
+.typo-titleMDLink {
+    font-family: "Georama", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
+    font-size: 22px;
+    line-height: 120%;
+    letter-spacing: 1%;
+}
+
+@media (min-width: 1024px) {
+    .typo-titleMDLink {
+        font-size: 30px;
+        line-height: 120%;
+    }
+}
+
+.typo-titleSM {
+    font-family: "Georama", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
+    font-size: 20px;
+    line-height: 120%;
+    letter-spacing: 1%;
+}
+
+@media (min-width: 1024px) {
+    .typo-titleSM {
+        font-size: 24px;
+        line-height: 120%;
+    }
+}
+
+.typo-titleXS {
+    font-family: "Georama", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
+    font-size: 16px;
+    line-height: 120%;
+    text-transform: capitalize;
+    letter-spacing: 0.16px;
+}
+
+@media (min-width: 1024px) {
+    .typo-titleXS {
+        font-size: 20px;
+        line-height: 120%;
+        letter-spacing: 0.2px;
+    }
+}
+
+
+/**
+fix overflow in select 2 for font size
+ */
+.acf-field-6733ac84d9e4d span.select2-selection--single {
+    height: auto;
+}
+
+.acf-tooltip.acf-fc-popup {
+    max-height: 300px;
+    overflow: auto;
+}

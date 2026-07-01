@@ -1,0 +1,521 @@
+{
+    "key": "group_67298d46a8953",
+    "title": "PB\/Header\/Image Overlay",
+    "fields": [
+        {
+            "key": "field_67299219b8d88",
+            "label": "Variant",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "left",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_67299227b8d89",
+            "label": "Variant",
+            "name": "variant",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Select the display variant",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "cta": "Standard Heading & Content with Optional CTA",
+                "callout": "Callout (Reversed Content & Heading)",
+                "quotation": "Quotation"
+            },
+            "default_value": "cta",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "allow_in_bindings": 1,
+            "ui": 1,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_67299a7772ced",
+            "label": "Preview - CTA",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_67299227b8d89",
+                        "operator": "==",
+                        "value": "cta"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "<strong>Variant Preview:<\/strong>\r\n<img class=\"component-preview\" src=\"\/wp-content\/themes\/active-minds-2024\/img\/component-previews\/header\/image-overlay-cta.png\" alt=\"\">",
+            "new_lines": "br",
+            "esc_html": 0
+        },
+        {
+            "key": "field_67299271b8d8a",
+            "label": "Preview - Callout",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_67299227b8d89",
+                        "operator": "==",
+                        "value": "callout"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "<strong>Variant Preview:<\/strong>\r\n<img class=\"component-preview\" src=\"\/wp-content\/themes\/active-minds-2024\/img\/component-previews\/header\/image-overlay-callout.png\" alt=\"\">",
+            "new_lines": "br",
+            "esc_html": 0
+        },
+        {
+            "key": "field_672992c8b8d8b",
+            "label": "Preview - Quotation",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_67299227b8d89",
+                        "operator": "==",
+                        "value": "quotation"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "<strong>Variant Preview:<\/strong>\r\n<img class=\"component-preview\" src=\"\/wp-content\/themes\/active-minds-2024\/img\/component-previews\/header\/image-overlay-quotation.png\" alt=\"\">",
+            "new_lines": "br",
+            "esc_html": 0
+        },
+        {
+            "key": "field_672994ecf1649",
+            "label": "Quotation",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_67299227b8d89",
+                        "operator": "==",
+                        "value": "quotation"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "left",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_67299502f164a",
+            "label": "Quotation",
+            "name": "quotation",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Provide the quotation itself",
+            "required": 1,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_67299227b8d89",
+                        "operator": "==",
+                        "value": "quotation"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": "br"
+        },
+        {
+            "key": "field_672994ccf1648",
+            "label": "Attribution",
+            "name": "attribution",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Provide the quotation attribution",
+            "required": 1,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_67299227b8d89",
+                        "operator": "==",
+                        "value": "quotation"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_67298d46ad732",
+            "label": "Copy",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_67299227b8d89",
+                        "operator": "!=",
+                        "value": "quotation"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "left",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_67298d46adb6b",
+            "label": "Heading Text",
+            "name": "heading_text",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Provide a heading for this component",
+            "required": 1,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_67299227b8d89",
+                        "operator": "!=",
+                        "value": "quotation"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_67298d46adf37",
+            "label": "Heading Level",
+            "name": "heading_level",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Specify the heading level. In general, h1 should be used for the top of the page, and then h2 section titles. Use h3 and h4 for subsections. The font-size will not adjust, just the semantic markup for parsing by Google\/SEO.",
+            "required": 1,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_67299227b8d89",
+                        "operator": "!=",
+                        "value": "quotation"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "1": "h1",
+                "2": "h2",
+                "3": "h3",
+                "4": "h4"
+            },
+            "default_value": 2,
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "allow_in_bindings": 1,
+            "ui": 1,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_67299be18d4cd",
+            "label": "Content",
+            "name": "content",
+            "aria-label": "",
+            "type": "wysiwyg",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_67299227b8d89",
+                        "operator": "!=",
+                        "value": "quotation"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 1,
+            "tabs": "all",
+            "toolbar": "basic",
+            "media_upload": 0,
+            "delay": 0
+        },
+        {
+            "key": "field_67298d46ae2e1",
+            "label": "CTA",
+            "name": "cta",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "Optionally provide a CTA. It will be rendered as a button if provided",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_67299227b8d89",
+                        "operator": "==",
+                        "value": "cta"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "allow_in_bindings": 1
+        },
+        {
+            "key": "field_67298d46aea5a",
+            "label": "Background",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "left",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_67298d46aef1f",
+            "label": "Background Image Desktop",
+            "name": "background_image_desktop",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Provide a rectangular image for the desktop view",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "",
+            "allow_in_bindings": 1,
+            "preview_size": "rect-md"
+        },
+        {
+            "key": "field_67298d46af2df",
+            "label": "Background Image Mobile",
+            "name": "background_image_mobile",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Optionally provide a separate image for the mobile display. If left blank, the desktop image will be used and cropped to the center. Generally mobile will be more square than Desktop, but not entirely square",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "",
+            "allow_in_bindings": 1,
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_67298d46afa36",
+            "label": "Background Color",
+            "name": "background_color",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Specify the background color to overlay on top of the image",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "bg-blue-dark\/85": "<span class='color-square bg-blue-dark\/85'>&nbsp;<\/span> Dark Blue (85% opacity)",
+                "bg-blue-light\/85": "<span class='color-square bg-blue-light\/85'>&nbsp;<\/span> Light Blue (85% opacity)",
+                "bg-green-light\/85": "<span class='color-square bg-green-light\/85'>&nbsp;<\/span> Light Green (85% opacity)"
+            },
+            "default_value": "bg-blue-dark\/85",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "allow_in_bindings": 1,
+            "ui": 1,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_67298d46afe22",
+            "label": "Spacing",
+            "name": "spacing_clone",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_670d22808f3cb"
+            ],
+            "display": "seamless",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 0
+        },
+        {
+            "key": "field_67298d46b027e",
+            "label": "Metadata",
+            "name": "metadata_clone",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_63fa513fb3551"
+            ],
+            "display": "seamless",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "post"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": false,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1744630985
+}

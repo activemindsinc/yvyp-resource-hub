@@ -1,0 +1,14 @@
+<section class="flex {% if mobile_position == 'stacked' %}flex-col col-span-6{% else %}col-span-12 sm:col-span-6 flex-row sm:flex-col{% endif %}  md:col-span-4 text-center items-center ignore-in-content-outline">
+    <div class="grid sm:grid-cols-1 text-blue-dark justify-items-center items-center {% if mobile_position == 'right' %}max-sm:order-2{% else%}max-sm:order-1{% endif %} {% if mobile_position != 'stacked' %}max-sm:mr-xs{% endif %}">
+        {{ get_component('../atoms/shape/square/' ~ shape, '', {
+            classes: 'col-start-1 row-start-1 text-green-light w-[100px] sm:w-[175px] z-0',
+        }) }}
+        <div class="col-start-1 row-start-1 relative z-10">
+            <p class="typo-titleXL text-[2em] sm:text-[4em] leading-none">{{ stat }}</p>
+            {% if stat_after %}
+                <p class="typo-titleLG max-sm:text-[1em]">{{ stat_after }}</p>
+            {% endif %}
+        </div>
+    </div>
+    <p class="typo-p2 text-pretty {% if mobile_position == 'right' %}max-sm:order-1{% else%}max-sm:order-2{% endif %} {% if mobile_position != 'stacked' %}max-sm:text-left{% endif %}">{{ desc }}</p>
+</section>

@@ -1,0 +1,24 @@
+{# TODO: The "pb-[40px]" added to the div below MAY not be needed after the sidebar components are entered. Currently, this brings this closer to the original design. #}
+<div class="primary-header-desktop-menu-panel-col col {{ colspan }} text-gray pb-[40px]">
+    {% set nav_heading_id = "nav-desktop-" ~ ss.subsection_label|slug %}
+    <nav aria-labelledby="{{ nav_heading_id|esc_attr }}">
+        <header class="mb-sm pb-sm border-b-[2px] border-green">
+            <h2 id="{{ nav_heading_id|esc_attr }}" class="typo-titleMDLink underline mb-[4px]">{{ ss.subsection_label }}</h2>
+            <p class="typo-p2">{{ ss.subsection_description }}</p>
+        </header>
+
+        <ul class="block gap-sm text-[18px]/[140%] font-medium {{ ul_columns }}">
+            {% set menu = fn('Timber::get_menu', ss.subsection_menu) %}
+            {% for item in menu.items %}
+                <li class="{% if not loop.last %}mb-[12px]{% endif%} {{ item.classes|join(' ') }}">
+                    <a
+                        href="{{ item.link }}"
+                        class="link link-item-{{ loop.index }} hover:underline transition px-[6px] py-[4px] ml-[-6px] rounded-xs{% if item.current %} bg-green-light{% endif %}"
+                        {{ item.is_target_blank ? 'target="_blank"' }}
+                        {{ item.current ? 'aria-current="page"' }}
+                    >{{ item.title }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </nav>
+</div>

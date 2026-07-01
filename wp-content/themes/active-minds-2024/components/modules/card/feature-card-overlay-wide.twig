@@ -1,0 +1,29 @@
+{#  TODO: Further testing needed after refactor that standardized variable names and added pill component #}
+{# TODO: Determine whether other bg_colors will ever be used for these overlays; refactor accordingly with tailwind classes for linear gradients #}
+<div class="relative col-span-12 rounded-xs md:rounded-sm shadow-collage ignore-in-content-outline">
+    <img
+            class="absolute top-[0px] left-[0px] md:left-[unset] md:right-[0px] z-0 object-cover w-full h-1/2 md:w-1/2 md:h-full rounded-xs md:rounded-sm"
+            alt="{{ card.image.alt }}"
+            sizes="{{ card.image.img_sizes('rect-3x2-md') }}"
+            src="{{ card.image.src('rect-3x2-md') }}"
+            srcset="{{ card.image.srcset('rect-3x2-md') }}"
+    >
+    <section class="{{ card.color_classes }} flex flex-col justify-between h-full min-h-[400px] lg:min-h-[512px] relative p-sm sm:p-lg md:p-xl z-10 rounded-xs md:rounded-sm bg-gradient-to-t from-blue-dark via-blue-dark md:bg-gradient-to-r md:from-blue-dark md:via-blue-dark md:via-50% md:to-transparent md:to-90%">
+        {{ get_component('../atoms/pill/pill', '', {
+            color_classes: 'mb-lg font-bold ' ~ card.eyebrow_classes,
+            text: card.eyebrow,
+        }) }}
+        <div class="md:w-1/2">
+            <h3 class="typo-titleLG text-pretty mb-[4px] md:mb-xs">{{ card.title }}</h3>
+            <p class="typo-p1 text-pretty line-clamp-5 {% if card.link %}mb-sm md:mb-lg{% endif %}">{{ card.content }}</p>
+            {% if card.link %}
+                {{ get_component('cta/button', 'sm', {
+                    btn: {
+                        color_classes: card.button_classes,
+                        link: card.link,
+                    }
+                }) }}
+            {% endif %}
+        </div>
+    </section>
+</div>

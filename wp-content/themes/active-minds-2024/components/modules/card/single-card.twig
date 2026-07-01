@@ -1,0 +1,14 @@
+<section class="w-full ignore-in-content-outline">
+    <div class="{{ card.bg_class }} w-full flex flex-col {% if card.shape.side == "left" %}md:flex-row{% endif %} gap-xs">
+        {% if card.variant == "shape" %}
+            {{ get_component('../atoms/shape/square/' ~ card.shape.type, '', {
+                classes: card.shape.color ~ ' w-[64px] h-[64px] lg:w-[80px] lg:h-[80px] shrink-0',
+            }) }}
+        {% endif %}
+        <section>
+            {{ get_component('card/single-card', 'shared-content', {
+                card: card,
+            }) }}
+        </section>
+    </div>
+</section>

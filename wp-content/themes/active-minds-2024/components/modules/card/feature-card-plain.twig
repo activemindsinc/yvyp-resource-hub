@@ -1,0 +1,24 @@
+{# TODO: Refactor to allow LINK to be optional, depending on controller. #}
+{# TODO: Further testing needed after refactor that standardized variable names and added pill component #}
+<div class="card feature-card-plain flex rounded-xs shadow-collage ignore-in-content-outline">
+    <a class="link link-card block w-full" href="{{ card.link.url }}" target="{{ card.link.target }}">
+        <div class="bg-white rounded-xs">
+            <img
+                class="rounded-t-xs w-full h-[180px] object-cover"
+                alt="{{ card.image.alt }}"
+                sizes="{{ card.image.img_sizes('rect-3x2-md') }}"
+                src="{{ card.image.src('rect-3x2-md') }}"
+                srcset="{{ card.image.srcset('rect-3x2-md') }}"
+            >
+            <section class="p-md">
+                <h{{ card.heading.level }} class="typo-titleMDLink text-blue-dark underline mb-sm line-clamp-4">
+                    {{ card.heading.text }}
+                </h{{ card.heading.level }}>
+
+                {% if card.content %}
+                    <p class="typo-p1 line-clamp-6">{{ card.content }}</p>
+                {% endif %}
+            </section>
+        </div>
+    </a>
+</div>

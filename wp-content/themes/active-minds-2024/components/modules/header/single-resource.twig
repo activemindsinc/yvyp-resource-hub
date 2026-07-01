@@ -1,0 +1,54 @@
+<header class="header single-resource py-[40px] md:py-[80px] {{ mb_classes | default("mb-[80px]") }} relative bg-repeat {{ bg_image.color|default(bg_classes) }}">
+    <div class="absolute w-full h-full top-0 left-0 z-10 bg-repeat opacity-25" style="background-image: url('{{ bg_image.image_url }}');"></div>
+
+    <div class="container grid-std relative z-20">
+        <section class="col-span-12 flex flex-col justify-end {% if not image %}md:col-span-10{% else %}md:col-span-6{% endif %}">
+            {% if breadcrumbs %}
+                <div class="breadcrumbs flex gap-[10px] mb-auto uppercase typo-label items-center">
+                    {% for item in breadcrumbs %}
+                        <a href="{{ item.url }}" class="link link-breadcrumb link-item-{{ loop.index }} inline-block hover:underline">{{ item.title }}</a>
+                        {% if not loop.last %}
+                            {{ get_component('../atoms/icon/icon', 'thick-right-chevron',
+                                { icon_classes: 'text-gray-light opacity-75' }
+                            ) }}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="md:hidden mt-[24px]">
+                <img
+                        class="object-cover w-full h-auto rounded-lg"
+                        src="{{ image.src('sq-md') }}"
+                        srcset="{{ image.srcset('sq-md') }}"
+                        sizes="{{ image.img_sizes('sq-md') }}"
+                        alt="{{ image.alt }}"
+                >
+            </div>
+
+            <h1 class="typo-titleLG {{ color_classes }} text-pretty col-span-12 {% if not image %}mt-lg md:mt-[120px]{% else %}mt-lg{% endif %}">{{ title }}</h1>
+            <p class="typo-p1 {{ color_classes }}">{{ excerpt }}</p>
+            {% if link %}
+                <div class="inline-block mt-sm">
+                    {{ get_component('cta/button', 'md', {
+                        btn: {
+                            color_classes: btn_classes,
+                            link: link,
+                        }
+                    }) }}
+            </div>
+            {% endif %}
+        </section>
+        {% if image %}
+            <section class="hidden md:flex md:col-span-5 md:col-start-8 max-md:mt-lg w-fit h-fit max-w-[530px] max-h-[530px] rounded-lg shadow-collage">
+                <img
+                    class="object-cover w-full h-auto rounded-lg"
+                    src="{{ image.src('sq-md') }}"
+                    srcset="{{ image.srcset('sq-md') }}"
+                    sizes="{{ image.img_sizes('sq-md') }}"
+                    alt="{{ image.alt }}"
+                >
+            </section>
+        {% endif %}
+    </div>
+</header>

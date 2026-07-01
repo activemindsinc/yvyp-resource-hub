@@ -1,0 +1,347 @@
+{
+    "key": "group_671f0656ba100",
+    "title": "Main Menu Settings",
+    "fields": [
+        {
+            "key": "field_671f065747ebe",
+            "label": "Menu Layout",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "left",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_671f07df1cbe0",
+            "label": "Main Menu Sections",
+            "name": "main_menu_sections",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Control the layout of the overall menu here. To modify the menu items themselves, use the built-in <a href=\"\/wp-admin\/nav-menus.php\">WordPress menu editor<\/a>.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "row",
+            "pagination": 0,
+            "min": 2,
+            "max": 4,
+            "collapsed": "field_671f066e47ebf",
+            "button_label": "Add Section",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_671f066e47ebf",
+                    "label": "Section Label",
+                    "name": "section_label",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Specify the label shown in the drop-down menu",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": 16,
+                    "allow_in_bindings": 1,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_671f07df1cbe0"
+                },
+                {
+                    "key": "field_671f08871cbe3",
+                    "label": "Subsections",
+                    "name": "subsections",
+                    "aria-label": "",
+                    "type": "repeater",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "layout": "block",
+                    "min": 1,
+                    "max": 0,
+                    "collapsed": "field_671f08d41cbe5",
+                    "button_label": "Add Subsection",
+                    "rows_per_page": 20,
+                    "parent_repeater": "field_671f07df1cbe0",
+                    "sub_fields": [
+                        {
+                            "key": "field_671f08d41cbe5",
+                            "label": "Subsection Label",
+                            "name": "subsection_label",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Specify the subsection label, like \"Who We Are\" (this often matches the menu title)",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": 30,
+                            "allow_in_bindings": 1,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_repeater": "field_671f08871cbe3"
+                        },
+                        {
+                            "key": "field_671f09261cbe6",
+                            "label": "Subsection Description",
+                            "name": "subsection_description",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Specify the subsection description, shows under the subsection label before the menu itself",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": 50,
+                            "allow_in_bindings": 1,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_repeater": "field_671f08871cbe3"
+                        },
+                        {
+                            "key": "field_671f089e1cbe4",
+                            "label": "Subsection Menu",
+                            "name": "subsection_menu",
+                            "aria-label": "",
+                            "type": "nav_menu",
+                            "instructions": "",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "save_format": "id",
+                            "container": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 1,
+                            "parent_repeater": "field_671f08871cbe3"
+                        }
+                    ]
+                },
+                {
+                    "key": "field_67fd2c5ea668c",
+                    "label": "Section Sidebar Card",
+                    "name": "section_sidebar_card",
+                    "aria-label": "",
+                    "type": "group",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_67fd2d2ea668f",
+                            "label": "Variant",
+                            "name": "variant",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "post-card": "Post Card"
+                            },
+                            "default_value": "post-card",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": ""
+                        },
+                        {
+                            "key": "field_67fd2e00a6691",
+                            "label": "Preview - Post Card",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "message",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_67fd2d2ea668f",
+                                        "operator": "==",
+                                        "value": "card-with-photo"
+                                    }
+                                ]
+                            ],
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "<img  class=\"component-preview\" src=\"\/wp-content\/themes\/active-minds-2024\/img\/component-previews\/nav-card\/post-card.png\">",
+                            "new_lines": "wpautop",
+                            "esc_html": 0
+                        },
+                        {
+                            "key": "field_67fd2e88a6693",
+                            "label": "Post",
+                            "name": "post",
+                            "aria-label": "",
+                            "type": "post_object",
+                            "instructions": "",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "post_type": [
+                                "post"
+                            ],
+                            "post_status": [
+                                "publish"
+                            ],
+                            "taxonomy": "",
+                            "return_format": "object",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 1,
+                            "bidirectional": 0,
+                            "ui": 1,
+                            "bidirectional_target": []
+                        }
+                    ],
+                    "parent_repeater": "field_671f07df1cbe0"
+                }
+            ]
+        },
+        {
+            "key": "field_671f0ae8e4115",
+            "label": "Logos",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "left",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_671f0af6e4116",
+            "label": "Header Desktop Logo",
+            "name": "header_desktop_logo",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Select the logo to be displayed in the primary header on desktop",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "png,gif,jpg,webp",
+            "allow_in_bindings": 1,
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_671f0b12e4117",
+            "label": "Header Mobile Logo",
+            "name": "header_mobile_logo",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Select the logo to be displayed in the mobile header on desktop",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "png,gif,jpg,webp",
+            "allow_in_bindings": 1,
+            "preview_size": "medium"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "acf-options-main-menu-settings"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1744658235
+}

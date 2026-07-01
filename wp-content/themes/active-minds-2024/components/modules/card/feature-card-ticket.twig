@@ -1,0 +1,25 @@
+<a
+    class="card feature-card-ticket link link-card block h-full bg-blue-light text-grey p-sm md:p-lg rounded-xs"
+    href="{{ card.link.url }}"
+    target="{{ card.link.target }}"
+>
+    <div class="mb-sm">
+        <div class="flex items-center text-blue-dark gap-xs">
+            <span class="typo-titleXL">{{ card.current_price }}</span>
+
+            {% if card.full_price %}
+                <span class="text-[20px] lg:text-[28px] line-through">{{ card.full_price }}</span>
+            {% endif %}
+        </div>
+    
+        {% if card.eyebrow_text %}
+            <div class="typo-label">{{ card.eyebrow_text }}</div>
+        {% endif %}
+    </div>
+
+    <div class="typo-titleLG text-blue-dark">{{ card.title }}</div>
+
+    {% if card.content %}
+        <div class="typo-p1">{{ card.content }}</div>
+    {% endif %}
+</a>

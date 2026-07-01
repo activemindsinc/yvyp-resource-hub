@@ -1,0 +1,22 @@
+<div class="cta button-text-highlight inline-block relative">
+    <a
+        class="
+        link
+        link-button
+        inline-block
+        relative z-10
+        typo-titleXS
+        text-gray hover:tracking-wide rounded-sm transition-all duration-300 linear
+        "
+        href="{{ btn.link.url }}"
+        target="{{ btn.link.target }}"
+    >
+        {% if btn.link.is_external %}
+            {{ get_component('../atoms/icon/icon', 'external', {
+                icon_classes: 'inline-block relative -top-[2px] mr-[5px] h-[16px] w-[16px] md:h-[20px] md:w-[20px]'
+            }) }}
+        {% endif %}
+        {{ btn.link.title }}
+    </a>
+    <span class="inline-block z-0 absolute bottom-[4px] left-[0px] w-full h-[8px] bg-green-light"></span>
+</div>

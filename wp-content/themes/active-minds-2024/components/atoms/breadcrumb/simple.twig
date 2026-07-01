@@ -1,0 +1,14 @@
+{% if classes is empty %}
+    {% set classes = "typo-p3 underline hover:underline hover:text-blue-dark" %}
+{% endif %}
+
+<div class="breadcrumbs flex flex-row gap-sm items-center">
+    {% set i = 1 %}
+    {% for item in breadcrumbs %}
+        <a href="{{ item.href }}" class="link link-breadcrumb link-item-{{ loop.index }} inline-block {{ classes }}">{{ item.title }}</a>
+        {% if i < breadcrumbs|length %}
+            {{ get_component('../atoms/icon/icon', 'right-chevron', { icon_classes: 'text-gray-light'} ) }}
+        {% endif %}
+        {% set i = i + 1 %}
+    {% endfor %}
+</div>

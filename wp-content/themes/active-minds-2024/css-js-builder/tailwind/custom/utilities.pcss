@@ -1,0 +1,96 @@
+/**
+ * Custom styles to immediately follow Tailwind’s `utilities` layer
+ *
+ * Add your own utility classes to this theme. Complex utility classes should
+ * be added using Tailwind’s plugin system:
+ *
+ * https://tailwindcss.com/docs/plugins#adding-utilities
+ */
+
+/** Alpine JS Helper -- see https://raddy.dev/blog/how-to-create-responsive-side-navigation-using-tailwindcss-alpinejs/ */
+[x-cloak] {
+    display: none !important;
+}
+
+/**
+ * Common container spacings
+ */
+.pt-container-default {
+    @apply pt-[40px]; /* only used when background color blocking is applied! */
+}
+.pb-container-default {
+    @apply pb-[40px];
+}
+.mb-has-bg {
+    @apply mb-[40px];
+}
+.mb-section-break {
+    @apply mb-[40px];
+}
+.mb-section-break-v2 {
+    @apply mb-[32px] lg:mb-[40px];
+}
+.mb-section-break-has-bg {
+    @apply mb-[80px];
+}
+
+/**
+ * Common grid used throughout components
+ */
+.grid-std {
+    @apply grid grid-cols-12 gap-x-[10px];
+
+    @media (min-width: 769px) {
+        @apply grid-cols-12 gap-x-[30px];
+    }
+}
+
+.break-anywhere {
+    overflow-wrap: anywhere;
+}
+
+.break-hyphens {
+    @apply break-words;
+    hyphens: auto;
+}
+
+/*.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.link {
+    @apply underline underline-offset-2 hover:underline-offset-4 transition-all duration-300;
+}*/
+
+em {
+    font-style: italic;
+    font-variation-settings: "ital" 1;
+}
+
+.underline-highlight { 
+    @apply relative inline-block;
+    
+    &::after {
+        @apply rounded-full bg-green-medium absolute h-[8px] bottom-0 -left-[2%] opacity-0;
+        content: '';
+        width: 104%;
+        animation: underline-fade-in-right 1s ease-out forwards;
+        transform-origin: left;
+    }
+}
+
+@keyframes underline-fade-in-right {
+    from {
+        opacity: 0;
+        width: 0;
+    }
+    to {
+        opacity: 1;
+        width: 104%;
+    }
+}

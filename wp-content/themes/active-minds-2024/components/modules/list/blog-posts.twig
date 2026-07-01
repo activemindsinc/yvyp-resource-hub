@@ -1,0 +1,27 @@
+{% if heading.text %}
+    <h{{ heading.level }} class="typo-titleXL text-blue-dark mb-md">{{ heading.text }}</h{{ heading.level }}>
+{% endif %}
+
+{% if content %}
+    <div class="{{ wysiwyg_classes }} mb-md">
+        {{ content }}
+    </div>
+{% endif %}
+
+{% if posts is not empty %}
+    <section class="grid-std gap-md lg:gap-lg">
+        {% for post in posts %}
+            <div class="col-span-12 md:col-span-6">
+                {{ get_component('card/blog', 'card', {
+                    post: post
+                }) }}
+            </div>
+
+        {% endfor %}
+    </section>
+
+
+    {{ get_component('../molecules/pagination/arrows', 'simple', {
+        pagination: pagination,
+    }) }}
+{% endif %}

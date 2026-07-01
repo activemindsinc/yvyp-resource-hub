@@ -1,0 +1,38 @@
+<div class="card search-result relative col-span-12 flex flex-col md:flex-row gap-md lg:gap-lg justify-between md:min-h-[200px] mb-lg p-md lg:p-lg rounded-xs shadow-collage ignore-in-content-outline">
+    {{ get_component('../atoms/pill/pill', '', {
+        color_classes: 'text-grey md:text-blue-medium bg-blue-light md:bg-white md:absolute md:top-md md:left-sm lg:top-lg lg:left-md',
+        text: card.eyebrow,
+    }) }}
+    <section class="flex flex-col items-start order-2 md:order-1 md:mt-lg">
+        <a class="link link-title" href="{{ card.link.url }}" target="{{ card.link.target }}">
+            <h3 class="typo-titleSM mb-[4px] line-clamp-2">{{ card.title }}</h3>
+        </a>
+
+        <p class="typo-p2 line-clamp-3 mb-sm">
+            {% if card.date %}
+                <span class="text-grey/50">{{ card.date }} {% if card.content %}&mdash;{% endif %}</span>
+            {% endif %}
+
+            {{ card.content }}
+        </p>
+        <a class="link link-read-more relative typo-titleXS mt-auto z-10" href="{{ card.link.url }}" target="{{ card.link.target }}">
+            <span class="relative inline-block z-10">
+                {{ __('Read More', 'am2015') }}
+            </span>
+            
+            <span class="inline-block z-0 absolute bottom-0 left-0 w-full h-[8px] bg-green-light"></span>
+        </a>
+    </section>
+
+    {% if card.image %}
+        <a class="link link-image order-1 md:order-2 shrink-0" href="{{ card.link.url }}" target="{{ card.link.target }}">
+            <img
+                class="object-cover w-full h-[270px] md:w-[200px] md:h-[200px] rounded-xs"
+                alt="{{ card.image.alt }}"
+                sizes="{{ card.image.img_sizes('rect-3x2-md') }}"
+                src="{{ card.image.src('rect-3x2-md') }}"
+                srcset="{{ card.image.srcset('rect-3x2-md') }}"
+            >
+        </a>
+    {% endif %}
+</div>

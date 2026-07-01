@@ -1,0 +1,13 @@
+{% if link %}<a class="pill link link-pill" href="{{ link }}" target="_self">{% endif %}
+<span class="transition-all duration-300 typo-label leading-none inline-block w-fit px-[8px] lg:px-[12px] py-[4px] lg:py-[6px] rounded-lg {{ color_classes }}">
+    {% if icon and icon_before_text %}
+        {{ get_component('../atoms/icon/icon', icon, { icon_classes }) }}
+    {% endif %}
+
+    {{ text }}
+
+    {% if icon and not icon_before_text %}
+        {{ get_component('../atoms/icon/icon', icon, { icon_classes }) }}
+    {% endif %}
+</span>
+{% if link %}</a>{% endif %}

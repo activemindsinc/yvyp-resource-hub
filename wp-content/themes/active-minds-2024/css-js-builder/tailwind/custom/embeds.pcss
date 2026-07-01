@@ -1,0 +1,31 @@
+/**
+ * Container class to wrap traditional aspect ratio video embeds.
+ * Class added to embeds using embed_ombed_html PHP filter.
+ */
+.responsive-video {
+  height: auto;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+}
+
+/* Position and size video embed to fill container. */
+.responsive-video iframe,
+.responsive-video video,
+.responsive-video embed {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: none;
+  /* Fit video into 16:9 container, but maintain it's aspect ratio */
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+/* Return iframes to document flow to position correctly */
+.responsive-video iframe {
+  height: auto;
+  position: static;
+}

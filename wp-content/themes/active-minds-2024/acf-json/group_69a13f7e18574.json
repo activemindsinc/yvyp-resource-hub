@@ -1,0 +1,268 @@
+{
+    "key": "group_69a13f7e18574",
+    "title": "YVYP Resource Post Settings",
+    "fields": [
+        {
+            "key": "field_69a142d67c3f6",
+            "label": "Show Action",
+            "name": "show_action",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "allow_in_bindings": 0,
+            "ui_on_text": "",
+            "ui_off_text": "",
+            "ui": 1
+        },
+        {
+            "key": "field_69a13f7e199d8",
+            "label": "Action Details",
+            "name": "action_details",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_69a142d67c3f6",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_69a142137c3ef",
+                    "label": "Duration Type",
+                    "name": "duration_type",
+                    "aria-label": "",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "mins": "Mins",
+                        "hours": "Hours",
+                        "days": "Days",
+                        "weeks": "Weeks"
+                    },
+                    "default_value": "mins",
+                    "return_format": "value",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "allow_in_bindings": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": "",
+                    "create_options": 0,
+                    "save_options": 0
+                },
+                {
+                    "key": "field_69a142387c3f0",
+                    "label": "Description",
+                    "name": "description",
+                    "aria-label": "",
+                    "type": "wysiwyg",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "allow_in_bindings": 0,
+                    "tabs": "all",
+                    "toolbar": "basic",
+                    "media_upload": 1,
+                    "delay": 0
+                }
+            ]
+        },
+        {
+            "key": "field_69b74904ca084",
+            "label": "Downloads",
+            "name": "downloads",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "If there are any downloadable assets for the single resource, add them here",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_69b7490eca085",
+            "button_label": "Add Download",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_69b7490eca085",
+                    "label": "File Link",
+                    "name": "file_link",
+                    "aria-label": "",
+                    "type": "url",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "parent_repeater": "field_69b74904ca084"
+                },
+                {
+                    "key": "field_69b749a13319f",
+                    "label": "Display Text",
+                    "name": "display_text",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Specify what the download button should say",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "Download Resource",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_69b74904ca084"
+                },
+                {
+                    "key": "field_69b749c0331a0",
+                    "label": "Force Download",
+                    "name": "force_download",
+                    "aria-label": "",
+                    "type": "true_false",
+                    "instructions": "Adds the `download` attribute to the anchor link, forcing a download vs opening in the browser tab. Note that on most browsers the `download` attribute only works for same-origin URLs.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "message": "",
+                    "default_value": 1,
+                    "allow_in_bindings": 0,
+                    "ui_on_text": "",
+                    "ui_off_text": "",
+                    "ui": 1,
+                    "parent_repeater": "field_69b74904ca084"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_taxonomy",
+                "operator": "==",
+                "value": "resource-hub:your-voice-is-your-power"
+            },
+            {
+                "param": "post_type",
+                "operator": "!=",
+                "value": "video-story"
+            }
+        ],
+        [
+            {
+                "param": "post_taxonomy",
+                "operator": "==",
+                "value": "resource-hub:community-advocacy"
+            },
+            {
+                "param": "post_type",
+                "operator": "!=",
+                "value": "video-story"
+            }
+        ],
+        [
+            {
+                "param": "post_taxonomy",
+                "operator": "==",
+                "value": "resource-hub:mental-health"
+            },
+            {
+                "param": "post_type",
+                "operator": "!=",
+                "value": "video-story"
+            }
+        ],
+        [
+            {
+                "param": "post_taxonomy",
+                "operator": "==",
+                "value": "resource-hub:school-advocacy"
+            },
+            {
+                "param": "post_type",
+                "operator": "!=",
+                "value": "video-story"
+            }
+        ],
+        [
+            {
+                "param": "post_taxonomy",
+                "operator": "==",
+                "value": "resource-hub:self-advocacy"
+            },
+            {
+                "param": "post_type",
+                "operator": "!=",
+                "value": "video-story"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content",
+        "author"
+    ],
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "display_title": "",
+    "modified": 1774215775
+}

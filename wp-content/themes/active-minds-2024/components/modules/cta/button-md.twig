@@ -1,0 +1,19 @@
+<a
+    class="
+        button-md
+        link
+        link-button
+        inline-block typo-btnMD
+        py-xs px-md md:py-sm md:px-lg rounded-sm
+        {{ btn.color_classes }} transition-all duration-300 ease-in-out
+        "
+    href="{{ btn.link.url }}"
+    target="{{ btn.link.target }}"
+>
+    {% if btn.link.is_external %}
+        {{ get_component('../atoms/icon/icon', 'external', {
+            icon_classes: 'inline-block relative -top-[2px] mr-[5px] h-[18px] w-[18px] md:h-[22px] md:w-[22px]'
+        }) }}
+    {% endif %}
+    {{ btn.link.title }}
+</a>

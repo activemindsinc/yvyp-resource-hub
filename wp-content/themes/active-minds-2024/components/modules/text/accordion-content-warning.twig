@@ -1,0 +1,33 @@
+<section
+    class=" bg-blue-light p-[24px] md:p-[32px] flex flex-col justify-content-center align-items-start gap-[16px] md:gap-[18px] rounded-[16px] ignore-in-content-outline"
+    data-accordion="collapse"
+    data-active-classes="active"
+    data-inactive-classes="opacity-50 inactive"
+>
+    <div
+        class="group flex flex-row justify-between w-full cursor-pointer accordion-toggle transition-opacity duration-200 opacity-50 inactive"
+        id="accordion-{{ accordion_id }}-header"
+        data-accordion-target="#accordion-{{ accordion_id }}-body"
+        aria-expanded="false"
+        aria-controls="accordion-{{ accordion_id }}-body"
+    >
+        <div class="shrink-0 grow-0 w-[calc(100%-40px)]">
+            <p class="text-[16px/120%] uppercase text-blue-dark">
+                <i class="fa-solid fa-circle-exclamation"></i>
+
+                <span class=" tracking-[1.25px] font-medium">{{ heading }}</span>
+            </p>
+        </div>
+        <div class="shrink-0 grow-0 w-[40px] flex justify-end items-center">
+            <i class="text-gray fa-solid fa-plus transition-rotate duration-200 group-[.active]:rotate-45"></i>
+        </div>
+    </div>
+
+    <div
+        id="accordion-{{ accordion_id }}-body"
+        class="accordion-body hidden overflow-hidden transition-[max-height] duration-300 ease-in-out {{ wysiwyg_classes }} text-pretty text-gray"
+        aria-labelledby="accordion-{{ accordion_id }}-header"
+    >
+        {{ content }}
+    </div>
+</section>

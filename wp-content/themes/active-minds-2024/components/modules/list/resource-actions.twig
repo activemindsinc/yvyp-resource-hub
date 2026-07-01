@@ -1,0 +1,104 @@
+{% if posts %}
+    <style>
+        .resource-action-card-item #line,
+        .resource-action-card-item #arrow {
+            transform-origin: left;
+            transform-box: fill-box;
+            transition: transform 0.3s ease;
+        }
+        .resource-action-card-item:hover #line {
+            transform: scaleX(200%);
+        }
+        .resource-action-card-item:hover #arrow {
+            transform: translateX(280%);
+        }
+    </style>
+
+    <section class="list-resource-actions bg-green-light/50 py-[40px] lg:py-[120px]">
+        <header class="container mb-[40px] lg:mb-[80px]">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-y-[20px] lg:gap-x-[68px]">
+                <section class="grow shrink">
+                    <h{{ heading.level }} class="typo-titleLG text-gray md:inline mb-0">
+                        {{ heading.text }}
+                    </h{{ heading.level }}>
+
+                    {% if lead_text %}
+                        <p class="typo-titleMD font-normal inline">
+                            {{ lead_text }}
+                        </p>
+                    {% endif %}
+                </section>
+
+                <section class="grow-0 shrink-0 w-[325px] max-w-full">
+                    <div class="flex flex-row w-full gap-[8px] place-items-center mb-[12px]">
+                        <div class="grow-0 shrink-0 w-[24px]">
+                            <i class="fa-solid fa-clock text-gray"></i>
+                        </div>
+                        <div class="grow-0 shrink-0 w-[calc(100%-32px)] text-gray typo-p2">
+                            {{ slider_tooltip }}
+                        </div>
+                    </div>
+                    <div class="range mx-auto xl:max-w-[300px]">
+                        <div class="flex-1 rounded-sm appearance-none cursor-pointer relative left-0 md:left-[20px] lg:left-0">
+                            <label class="sr-only" for="resource-action-toggle">{{ __("Select action time filter", "am2024") }}</label>
+                            <input
+                                    type="range"
+                                    min="0"
+                                    max="3"
+                                    value="{{ slider_default_numeric_value }}"
+                                    id="resource-action-toggle"
+                                    step="1"
+                                    class="w-full h-[8px] mx-auto rounded-[8px] cursor-pointer appearance-none hover:shadow-none"
+                            />
+                            <div class="flex justify-between gap-0 typo-label text-gray-light w-[325px] max-w-[94%] left-[10px] md:left-0 relative">
+
+{#                                <span class="block w-[25%] text-left" data-duration-type="mins">{{ __("Mins", "am2024") }}</span>#}
+{#                                <span class="block w-[25%] text-center" data-duration-type="hours">{{ __("Hours", "am2024") }}</span>#}
+{#                                <span class="block w-[25%] text-center" data-duration-type="days">{{ __("Days", "am2024") }}</span>#}
+{#                                <span class="block w-[25%] text-right" data-duration-type="weeks">{{ __("Weeks", "am2024") }}</span>#}
+
+                                {# set width to 1px for ticks below if you want them to be evenly spaced, but this will cause them to overflow the parent container #}
+                                <span class="w-[1px] flex justify-center">{{ __("Mins", "am2024") }}</span>
+                                <span class="w-[1px] flex justify-center">{{ __("Hours", "am2024") }}</span>
+                                <span class="w-[1px] flex justify-center">{{ __("Days", "am2024") }}</span>
+                                <span class="w-[1px] flex justify-center">{{ __("Weeks", "am2024") }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+        </header>
+
+        <div class="container grid-std gap-y-[40px] md:gap-y-[32px]">
+            {% set match_count = 0 %}
+            {% for card in posts %}
+                {% set is_default_match = card.meta.action_details_duration_type == slider_default_value %}
+                {% set is_visible = false %}
+                {% if is_default_match %}
+                    {% set match_count = match_count + 1 %}
+                    {% if match_count <= 6 %}
+                        {% set is_visible = true %}
+                    {% endif %}
+                {% endif %}
+                <div class="col-span-12 md:col-span-6 lg:col-span-4 resource-action-card resource-action-card--{{ card.meta.action_details_duration_type }} {{ not is_visible ? 'hidden' : '' }}">
+                    {{ get_component('card/resource-action-card', '', { card, show_hover: true }) }}
+                </div>
+            {% endfor %}
+        </div>
+
+        {% set total_default_matches = 0 %}
+        {% for card in posts %}
+            {% if card.meta.action_details_duration_type == slider_default_value %}
+                {% set total_default_matches = total_default_matches + 1 %}
+            {% endif %}
+        {% endfor %}
+
+        <div class="mt-[40px] lg:mt-[80px] container load-more-wrapper text-center {{ total_default_matches <= 6 ? 'hidden' : '' }}">
+            <span class="cursor-pointer text-[20px/120%] font-semibold flex items-center justify-center gap-[8px]" id="load-more-resource-actions">
+                <span class="underline">{{ __("Load More Actions", "am2024") }}</span>
+                <span class="plus-icon inline-block transition-transform duration-500 ease-in-out font-normal text-[32px] h-[1em] leading-[.85]">+</span>
+            </span>
+        </div>
+    </section>
+{% endif %}

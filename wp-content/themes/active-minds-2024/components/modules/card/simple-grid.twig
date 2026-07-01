@@ -1,0 +1,19 @@
+{% if heading.text %}
+    <h{{ heading.level }} class="typo-titleXL text-blue-dark mb-md">{{ heading.text }}</h{{ heading.level }}>
+{% endif %}
+
+{% if content %}
+    <div class="mb-md">
+        {{ content }}
+    </div>
+{% endif %}
+
+<div class="flex flex-row flex-wrap justify-between gap-lg ignore-in-content-outline">
+    {% for card in cards %}
+        <div class="min-w-[220px] flex-[1_1_calc((100%/2)-1em)] sm:flex-[0_1_calc((100%/2)-1em)]">
+            {{ get_component('card/single-card', variant, {
+                card: card
+            }) }}
+        </div>
+    {% endfor %}
+</div>

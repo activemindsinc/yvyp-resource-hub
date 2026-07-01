@@ -1,0 +1,25 @@
+<header class="py-[40px] lg:py-[80px] {{ hero_bg_class }}">
+    <div class="container grid-std">
+        <div class="col-span-12 lg:col-span-8 relative">
+            <div class="absolute top-0 right-0 z-0 w-full flex justify-end">
+                {{ get_component('../atoms/shape/narrow-rect/' ~ shape.type, '', {
+                    classes: shape.color ~ ' w-[240px] h-[80px] lg:w-[320px] lg:h-[107px]',
+                }) }}
+            </div>
+
+            <div class="relative pt-[55px] md:pt-[80px] z-20">
+                <h{{ heading.level }} class="typo-titleXL {{ heading.bg_class }} {{ heading.color_class }} py-xs px-sm md:py-sm md:px-md  rounded-sm">
+                    {{ heading.text }}
+                </h{{ heading.level }}>
+            </div>
+        </div>
+
+        {% if content.content %}
+            <section class="col-span-12 lg:col-span-10 lg:col-start-3 relative -top-[16px] lg:-top-[32px] z-10 px-md lg:px-0">
+                <div class="bg-white w-full typo-lead pt-lg pb-sm px-sm lg:pt-[64px] lg:pb-lg lg:px-lg rounded-xs">
+                    {{ content.content }}
+                </div>
+            </section>
+        {% endif %}
+    </div>
+</header>

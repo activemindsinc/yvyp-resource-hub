@@ -1,0 +1,193 @@
+/**
+ * Custom styles to immediately follow Tailwind’s `base` layer
+ *
+ * “Add things like base typography styles [or] opinionated global resets.”
+ *
+ * — from https://tailwindcss.com/docs/plugins#adding-base-styles
+ */
+
+/**
+ * This uses the background and foreground colors declared in the
+ * `theme.json` file and is applied both to the frontend and in the block
+ * editor.
+*/
+
+$desktopSize: 1024px;
+$primaryHeaderHeight: 74px;
+
+
+html,
+body {
+	scroll-padding-top: $primaryHeaderHeight;
+}
+
+
+body {
+	@apply text-mobileP1 georama-regular text-gray;
+	overflow-x: hidden;
+
+	@media (min-width: $desktopSize) {
+		@apply text-desktopP1;
+	}
+}
+/*
+body #main {
+	@apply pt-[40px] md:pt-[80px];
+}
+
+#wrapper-primary {
+	padding-top: $primaryHeaderHeight;
+}
+
+.headroom {
+	will-change: transform;
+	transition: transform 200ms linear;
+}
+.headroom--pinned {
+	transform: translateY(0%);
+}
+.headroom--unpinned {
+	transform: translateY(-100%);
+}*/
+
+
+/**
+ * Full font-family sets
+ */
+.typo-titleXL {
+	@apply poppins-bold text-mobileTitleXL tracking-[1%];
+
+	@media (min-width: $desktopSize) {
+		@apply text-desktopTitleXL tracking-[0.48px];
+	}
+}
+
+.typo-titleLG {
+	@apply poppins-bold text-mobileTitleLG tracking-[1%];
+
+	@media (min-width: $desktopSize) {
+		@apply text-desktopTitleLG;
+	}
+}
+
+.typo-titleMD {
+	@apply georama-semibold text-mobileTitleMD tracking-[1%];
+
+	@media (min-width: $desktopSize) {
+		@apply text-desktopTitleMD;
+	}
+}
+
+.typo-titleMDLink {
+	@apply georama-semibold text-mobileTitleMDLink tracking-[1%];
+
+	@media (min-width: $desktopSize) {
+		@apply text-desktopTitleMDLink;
+	}
+}
+
+.typo-titleSM {
+	@apply georama-semibold text-mobileTitleSM tracking-[1%];
+
+	@media (min-width: $desktopSize) {
+		@apply text-desktopTitleSM;
+	}
+}
+
+.typo-titleXS {
+	@apply georama-semibold text-mobileTitleXS tracking-[0.16px] capitalize;
+
+	@media (min-width: $desktopSize) {
+		@apply text-desktopTitleXS tracking-[0.2px];
+	}
+}
+
+.typo-lead {
+	@apply georama-regular text-mobileLead tracking-[1%];
+
+	@media (min-width: $desktopSize) {
+		@apply text-desktopLead georama-semibold;
+	}
+}
+
+.typo-p1 {
+	@apply georama-regular text-mobileP1 tracking-[1%];
+
+	@media (min-width: $desktopSize) {
+		@apply text-desktopP1;
+	}
+}
+
+.typo-p2 {
+	@apply georama-regular text-mobileP2 tracking-[1%];
+
+	@media (min-width: $desktopSize) {
+		@apply text-desktopP2;
+	}
+}
+
+.typo-p3 {
+	@apply georama-regular text-mobileP3;
+
+	@media (min-width: $desktopSize) {
+		@apply text-desktopP3 tracking-[1%];
+	}
+}
+
+.typo-quote {
+	@apply georama-regular text-mobileQuote tracking-[1%] italic;
+
+	@media (min-width: $desktopSize) {
+		@apply text-desktopQuote;
+	}
+}
+
+.typo-label {
+	@apply georama-medium text-mobileLabel tracking-[8%] uppercase;
+
+	@media (min-width: $desktopSize) {
+		@apply text-desktopLabel;
+	}
+}
+
+.typo-btnMD {
+	@apply georama-bold text-mobileBtnMD tracking-[0.72px];
+
+	@media (min-width: $desktopSize) {
+		@apply text-desktopBtnMD tracking-[0.88px];
+	}
+}
+
+.typo-btnSM {
+	@apply georama-semibold text-mobileBtnSM tracking-[0.18px];
+
+	@media (min-width: $desktopSize) {
+		@apply text-desktopBtnSM;
+	}
+}
+
+.typo-resourceCardTitle {
+	/* mobile just uses the mobileTitleLG text style */
+	@apply poppins-bold text-mobileTitleLG tracking-[1%];
+
+	@media (min-width: $desktopSize) {
+		@apply text-desktopResourceCardTitle;
+	}
+}
+
+.typo-xs {
+	@apply georama-regular text-xs;
+}
+
+iframe,
+video,
+embed {
+	max-width: 100%;
+}
+
+/* Hide automatic search-cancel button on webkit browsers
+ * because it overlaps with our search button
+ */
+::-webkit-search-cancel-button {
+    display: none !important;
+}

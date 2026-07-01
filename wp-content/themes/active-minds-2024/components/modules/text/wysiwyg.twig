@@ -1,0 +1,40 @@
+{% if image %}
+
+    <div class="grid-std gap-lg order">
+        <div class="col-span-12 md:col-span-6{{ image_container_classes }}">
+            <img
+                alt="{{ image.alt }}"
+                class="rounded-[8px]"
+                sizes="{{ image.img_sizes('rect-3x2-md') }}"
+                src="{{ image.src('rect-3x2-md') }}"
+                srcset="{{ image.srcset('rect-3x2-md') }}"
+            />
+        </div>
+
+        <div class="col-span-12 md:col-span-6">
+            {% if heading.text %}
+                <h{{ heading.level }} class="typo-titleXL {{ heading.color_class }} pb-sm md:pb-md">
+                    {{ heading.text }}
+                </h{{ heading.level }}>
+            {% endif %}
+
+            <section class="{{ content.classes }}">
+                {{ content.content }}
+            </section>
+        </div>
+    </div>
+
+{% else %}
+
+    {% if heading.text %}
+        <h{{ heading.level }} class="typo-titleXL {{ heading.color_class }} pb-sm md:pb-md">
+            {{ heading.text }}
+        </h{{ heading.level }}>
+    {% endif %}
+
+
+    <section class="{{ content.classes }}">
+        {{ content.content }}
+    </section>
+
+{% endif %}

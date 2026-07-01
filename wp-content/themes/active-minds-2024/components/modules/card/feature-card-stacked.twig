@@ -1,0 +1,24 @@
+{# TODO: Refactor to allow LINK to be optional, depending on controller. #}
+{# TODO: Further testing needed when using real content. Not behaving correctly in quick tests after refactoring to standardize classes and use pill atom.  #}
+<a class="card feature-card-stacked link link-card {{ card.bg_classes }} {{ card.color_classes }} block relative col-span-12 sm:col-span-6 p-sm md:p-md rounded-xs shadow-collage ignore-in-content-outline" href="{{ card.link.url }}" target="{{ card.link.target }}">
+    {% if card.eyebrow %}
+        {{ get_component('../atoms/pill/pill', '', {
+            color_classes: 'mb-lg font-bold ' ~ card.eyebrow_classes,
+            text: card.eyebrow,
+        }) }}
+    {% endif %}
+    <img
+            class="object-cover w-full h-1/2 rounded-xs mb-md"
+            alt="{{ card.image.alt }}"
+            sizes="{{ card.image.img_sizes('rect-3x2-md') }}"
+            src="{{ card.image.src('rect-3x2-md') }}"
+            srcset="{{ card.image.srcset('rect-3x2-md') }}"
+    >
+    <h{{ card.heading.level }} class="typo-titleLG mb-[4px] line-clamp-4">
+        {{ card.heading.text }}
+    </h{{ card.heading.level }}>
+
+    {% if card.content %}
+        <p class="typo-p1 line-clamp-5">{{ card.content }}</p>
+    {% endif %}
+</a>

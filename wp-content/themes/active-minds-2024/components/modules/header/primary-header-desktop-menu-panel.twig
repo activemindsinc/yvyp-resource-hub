@@ -1,0 +1,36 @@
+<div
+    id="mega-menu-panel-{{ loop.index }}"
+    class="w-full hidden z-[99] bg-transparent"
+>
+    {# overflow-y-hidden to clip top of box shadow #}
+    <div class="relative overflow-y-hidden pb-xs">
+        <div class="container py-[40px] bg-white shadow-collage rounded-b-sm">
+
+            {% if section.subsections|length > 1 %}
+                {% set colspan = "col-span-1" %}
+                {% set ul_columns = "columns-1" %}
+            {% else %}
+                {% set colspan = "col-span-2" %}
+                {% set ul_columns = "columns-2" %}
+            {% endif %}
+
+            <div class="grid grid-cols-3 gap-lg z-30">
+                {% for ss in section.subsections %}
+                    {{ get_component('header/primary-header', 'desktop-menu-panel-col', {
+                        ss: ss,
+                        colspan: colspan,
+                        ul_columns: ul_columns,
+                    }) }}
+                {% endfor %}
+
+                {{ get_component('header/primary-header', 'desktop-menu-panel-sidebar', {
+                    section: section,
+                }) }}
+            </div>
+        </div>
+
+        {# TODO @shiloh is the DIV below needed for future sidebar content work? #}
+        <!-- <div class="absolute top-[0px] right-[0px] bg-blue-light/90 h-full w-[calc((100%-1024px+64px)/2)] xl:w-[calc((100%-1150px+40px)/2)]  2xl:w-[calc((100%-1280px+190px)/2)]"></div> -->
+    </div>
+
+</div>

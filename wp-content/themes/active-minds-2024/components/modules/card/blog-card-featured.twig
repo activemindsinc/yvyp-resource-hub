@@ -1,0 +1,52 @@
+{# TODO: Mobile styles and testing needed #}
+{# TODO: Revisit hover styles for cards #}
+<a
+    href="{{ post.link }}"
+    class="card blog-card-featured link inline-block col-span-12 md:col-span-5 md:row-span-full row-span bg-white rounded-xs shadow-collage max-sm:mt-[10px] outline-none
+           hover:outline hover:outline-2 hover:outline-offset-2 hover:outline-green-light/50 transition-all duration-300 linear ignore-in-content-outline"
+>
+
+    <div class="flex flex-col rounded-xs">
+        <section class="relative aspect-square">
+            {% if post.pill_text %}
+            <aside class="absolute flex -top-[10px] sm:top-sm left-sm">
+            {{ get_component('../atoms/pill/pill', '', {
+                color_classes: 'bg-green-medium text-gray text-[12px]',
+                text: post.pill_text,
+            }) }}
+            </aside>
+            {% endif %}
+
+            <img
+                    class="rounded-t-xs w-full h-full object-cover"
+                    src="{{ post.image.src('sq-md') }}"
+                    srcset="{{ post.image.srcset('sq-md') }}"
+                    sizes="{{ post.image.img_sizes('sq-md') }}"
+                    alt="{{ post.image.alt }}"
+            >
+        </section>
+        <section class="w-full text-gray p-sm">
+            {% if post.primary_term %}
+                <aside class="typo-label text-blue-medium mb-sm">{{ post.primary_term.name }}</aside>
+            {% endif %}
+            <h3 class="typo-titleSM text-pretty line-clamp-4 mb-[4px]">{{ post.title }}</h3>
+            <p class="typo-p2 line-clamp-4">{{ post.excerpt }}</p>
+            {% if post.author_name and post.author_photo %}
+            <footer class="flex flex-row items-center gap-xs mt-sm">
+                {# TODO: connect to persona associated with post #}
+                <img
+                        class="object-cover w-[32px] h-[32px] rounded-full inline-block"
+                        src="{{ post.author_photo }}"
+                        {# TODO: Connect image sizes to post author object #}
+{#                        srcset="{{ post.author_photo.srcset('sq-md') }}"#}
+{#                        sizes="{{ post.author_photo.img_sizes('sq-md') }}"#}
+                        alt="{{ post.author_photo.alt }}"
+                >
+                {# TODO: Connect author_name to post author object #}
+                <p class="typo-p3">{{ post.author_name }}</p>
+            </footer>
+            {% endif %}
+        </section>
+
+    </div>
+</a>

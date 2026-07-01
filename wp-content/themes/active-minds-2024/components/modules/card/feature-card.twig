@@ -1,0 +1,9 @@
+{# TODO: Refactor to allow LINK to be optional, depending on controller and uses desired. #}
+{# TODO: Refactor to use standardized pill/eyebrow atom, allowing for either. #}
+<a class="card feature-card link link-card flex w-full h-full rounded-xs shadow-collage ignore-in-content-outline" href="{{ card.link.url }}" target="{{ card.link.target }}">
+    <section class="{{ card.bg_classes }} {{ card.color_classes }} w-full h-full rounded-xs p-sm">
+        <aside class="typo-label font-bold {{ card.eyebrow_classes }}">{{ card.eyebrow }}</aside>
+        <h3 class="typo-titleMD mb-[4px] mt-xl">{{ card.title }}</h3>
+        <p class="typo-p1 line-clamp-5">{{ card.content }}</p>
+    </section>
+</a>

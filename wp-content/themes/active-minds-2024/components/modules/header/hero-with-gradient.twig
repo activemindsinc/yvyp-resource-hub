@@ -1,0 +1,59 @@
+<header class="bg-blue-dark relative z-0 overflow-x-hidden -ff-scope-poly">
+    {# TODO: Move style tag block to head to adhere to best practice. #}
+    <style>
+        .-ff-scope-poly .bg-image {
+            background: linear-gradient(180deg, rgba(20, 61, 117, 0.00) 50%, rgba(20, 61, 117, 0.42) 75%, #143D75 100%), url('{{ image.src('rect-4x3-md') }}') lightgray 50% / cover no-repeat !important;
+        }
+        @media (min-width: 1024px) {
+            .-ff-scope-poly .bg-image {
+                background: linear-gradient(270deg, rgba(72, 122, 189, 0.00) 50%, #143D75 100%), url('{{ image.src('rect-4x3-md') }}') lightgray 50% / cover no-repeat !important;
+            }
+        }
+    </style>
+
+    <div class="bg-image relative lg:absolute top-0 lg:left-[50%] lg:z-0 w-full h-[350px] lg:w-[50%] lg:h-full"></div>
+
+    <div class="container grid-std">
+{#        <div class="hidden lg:col-span-6 lg:block order-2 overflow-x-visible">#}
+{#            <img#}
+{#                src="{{ image.src('large') }}"#}
+{#                alt="{{image.alt }}"#}
+{#                width="{{ image.width }}"#}
+{#                class="lg:max-w-none"#}
+{#            >#}
+{#        </div>#}
+
+        <div class="col-span-12 lg:col-span-6 text-white relative pb-lg md:py-[40px] lg:py-[80px] z-10">
+            <h{{ heading.level }} class="{{ heading.size }} line-clamp-4">
+                {{ heading.text }}
+            </h{{ heading.level }}>
+
+            {% if content.content %}
+                <div class="typo-p1 mt-[4px] line-clamp-5">{{ content.content }}</div>
+            {% endif %}
+
+            {% if primary_cta_btn %}
+                <footer class="w-full lg:w-fit flex flex-col mt-sm lg:mt-lg sm:max-lg:flex-row gap-md sm:max-lg:gap-xl lg:gap-lg items-center">
+                    {{ get_component('cta/button', 'xl', {
+                        btn: {
+                            color_classes: primary_cta_btn.color_classes,
+                            link: primary_cta_btn.link,
+                        }
+                    }) }}
+                {% if secondary_cta_btn %}
+                    {{ get_component('cta/button', 'text', {
+                        btn: {
+                            color_classes: secondary_cta_btn.color_classes,
+                            link: secondary_cta_btn.link,
+                        }
+                    }) }}
+                    {% endif %}
+                </footer>
+            {% endif %}
+        </div>
+        <aside class="col-span-12 flex flex-col md:hidden items-center justify-center p-sm">
+            <span class="typo-label text-white">Scroll for more</span>
+            <span class="inline-block"><i class="fa-solid fa-chevron-down text-green-medium text-[25px]"></i></span>
+        </aside>
+    </div>
+</header>

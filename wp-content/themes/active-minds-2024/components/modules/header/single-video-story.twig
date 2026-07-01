@@ -1,0 +1,18 @@
+<header class="header single-video-story py-[40px] md:py-[80px] mb-[80px] bg-blue-dark">
+    <div class="container grid-std text-white">
+        <div class="col-span-12 lg:col-span-10 lg:col-start-2 xl:col-span-8 xl:col-start-3">
+            {% if breadcrumbs %}
+                <div class="breadcrumbs flex gap-[10px] uppercase typo-label mb-[55px] lg:mb-[48px] items-center">
+                    {% for item in breadcrumbs %}
+                        <a href="{{ item.url }}" class="link link-breadcrumb link-item-{{ loop.index }} inline-block hover:underline text-white/90 hover:text-white">{{ item.title }}</a>
+                        {% if not loop.last %}
+                            {{ get_component('../atoms/icon/icon-thick-right-chevron') }}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            {% endif %}
+            <h1 class="typo-titleLG text-pretty mb-[8px]">{{ title }}</h1>
+            <p class="typo-p2">{{ subheading }}</p>
+        </div>
+    </div>
+</header>

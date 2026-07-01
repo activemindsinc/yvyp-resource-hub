@@ -1,0 +1,24 @@
+<section class="image-row flex flex-row flex-wrap gap-md md:gap-xl sm:justify-center relative items-end">
+    {% for item in images %}
+    <div class="{{ item_classes }}">
+        {% if heading.text and loop.first %}
+            {# use a negative right margin to prevent affecting the width of the flexbox item #}
+            <h{{ heading.level }} class="typo-titleLG mb-md md:mb-lg mr-[-100vw] top-0">
+                {{ heading.text }}
+            </h{{ heading.level }}>
+        {% endif %}
+
+        {% if item.link %}
+            <a class="link link-image-{{ loop.index }}" href="{{ item.link.url }}" target="{{ item.link.target }}">
+        {% endif %}
+            {{ get_component('../atoms/media/image', '', {
+                classes: '',
+                image: item.image,
+                size: wp_img_size,
+            }) }}
+        {% if item.link %}
+            </a>
+        {% endif %}
+    </div>
+    {% endfor %}
+</section>

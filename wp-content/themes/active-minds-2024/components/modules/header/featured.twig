@@ -1,0 +1,60 @@
+<section>
+    <div class="bg-blue-medium flex flex-col items-center">
+            <img
+                alt="{{ hero_imago.alt|esc_attr }}"
+                class="w-full max-w-[1000px] col-span-12 my-sm md:my-lg"
+                sizes="{{ hero_image.img_sizes('large')|esc_attr }}"
+                src="{{ hero_image.src('large')|esc_attr }}"
+                srcset="{{ hero_image.srcset('large')|esc_attr }}"
+            />
+        <div class="container grid-std text-center">
+
+            <header class="col-span-12 bg-blue-dark text-center text-white p-md md:p-lg mb-[-3.5rem] md:mb-[-2.5rem] rounded-md">
+                <h{{ heading.level }} class="typo-titleXL mb-xs text-pretty">
+                    {{ heading.text }}
+                </h{{ heading.level }}>
+
+                {% if subheading %}
+                <div class="typo-lead">
+                    {{ subheading }}
+                </div>
+                {% endif %}
+            </header>
+        </div>
+    </div>
+
+    {% if content or primary_cta or secondary_cta %}
+    <div class="bg-green-light text-blue-dark pt-[80px] pb-md lg:pb-[80px]">
+        {% set flex_classes = content and (primary_cta or secondary_cta) ? 'md:justify-between' : '' %}
+        <div class="container flex flex-wrap md:flex-nowrap justify-center items-center align-center gap-md text-center {{ flex_classes }}">
+            {% if content %}
+            <div class="typo-titleMD md:text-left">
+                {{ content }}
+            </div>
+            {% endif %}
+
+            {% if primary_cta or secondary_cta %}
+            <div class="flex flex-wrap justify-center md:justify-end items-center gap-sm">
+                {% if primary_cta %}
+                {{ get_component('cta/button', 'xl', {
+                    btn: {
+                        color_classes: 'w-full max-w-[320px] md:w-auto bg-white text-grey',
+                        link: primary_cta,
+                    }
+                }) }}
+                {% endif %}
+
+                {% if secondary_cta %}
+                {{ get_component('cta/button', 'text', {
+                    btn: {
+                        color_classes: 'px-lg py-sm',
+                        link: secondary_cta,
+                    }
+                })}}
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+</section>

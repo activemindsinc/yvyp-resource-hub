@@ -1,0 +1,21 @@
+<section class="card single-card-imag-sq w-full ignore-in-content-outline">
+    <div class="{{ card.bg_class }} w-full flex flex-col gap-sm md:gap-lg md:flex-row">
+        <section class="{{ card.image.image_order }} w-full md:w-[200px] lg:w-[240px]">
+            {% if card.is_linked and not card.content.show_read_more %}<a class="link link-card" href="{{ card.link.url }}" target="{{ card.link.target }}">{% endif %}
+                <img
+                    src="{{ card.image.image.src('sq-md') }}"
+{#                    srcset="{{ card.image.image.srcset }}"#}
+{#                    sizes="{{ card.image.image.img_sizes }}"#}
+                    alt="{{ card.image.image.alt }}"
+                    class="rounded-sm object-cover w-full h-[160px] sm:h-[240px] md:h-auto"
+                >
+            {% if card.is_linked and not card.content.show_read_more %}</a>{% endif %}
+        </section>
+
+        <section class="{{ card.image.content_order }} w-full md:w-[calc(100%-200px)] lg:w-[calc(100%-240px)]">
+            {{ get_component('card/single-card', 'shared-content', {
+                card: card,
+            }) }}
+        </section>
+    </div>
+</section>

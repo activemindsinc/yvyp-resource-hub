@@ -1,0 +1,33 @@
+<section class="mb-[40px]">
+    <div class="lg:flex lg:justify-between">
+        <div class="">
+            <h2 class="typo-titleLG text-blue-dark mb-lg">
+                {{ heading }}
+            </h2>
+        </div>
+        <div class="hidden lg:block ml-auto self-center">
+            {{ get_component('cta/button', 'text-highlight', {
+                btn: {
+                    color_classes: 'text-gray bg-green-medium hover:bg-green-dark',
+                    link: {
+                        url: link.url,
+                        title: link.title,
+                        target: '_self',
+                        is_external: false,
+                    },
+                },
+            }) }}
+
+        </div>
+    </div>
+
+    <div class="grid-std gap-y-lg">
+        {% for related_post in related_posts %}
+            <div class="col-span-12 md:col-span-6">
+                {{ get_component('card/blog-card', '', {
+                    post: related_post,
+                }) }}
+            </div>
+        {% endfor %}
+    </div>
+</section>

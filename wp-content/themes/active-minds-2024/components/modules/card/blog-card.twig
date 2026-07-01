@@ -1,0 +1,28 @@
+{# TODO: Revisit hover styles for cards #}
+<article class="card blog-card flex w-full h-full bg-transparent md:bg-white rounded-xs md:shadow-collage outline-none
+    hover:outline hover:outline-2 hover:outline-offset-2 hover:outline-green-light/50 transition-all duration-300 linear ignore-in-content-outline">
+    <a
+        class="link link-card"
+        href="{{ post.link }}"
+        class="block"
+    >
+        <div class="flex flex-row gap-sm md:gap-md md:p-md rounded-xs">
+            <section class="aspect-square w-[100px] h-[100px] lg:w-[160px] lg:h-[160px]">
+                <img
+                    class="rounded-xs w-[100px] h-[100px] lg:w-[160px] lg:h-[160px] object-cover"
+                    src="{{ post.image.src('sq-md') }}"
+                    srcset="{{ post.image.srcset('sq-md') }}"
+                    sizes="{{ post.image.img_sizes('sq-md') }}"
+                    alt="{{ post.image.alt }}"
+                >
+            </section>
+            <section class="w-full text-gray">
+                {% if post.primary_term %}
+                    <aside class="typo-label text-blue-medium">{{ post.primary_term.name }}</aside>
+                {% endif %}
+                <h3 class="typo-titleSM max-lg:text-[16px] text-pretty line-clamp-4 mb-[4px] mt-xs lg:mt-sm">{{ post.title }}</h3>
+                <p class="typo-p3 hidden md:line-clamp-3">{{ post.excerpt }}</p>
+            </section>
+        </div>
+    </a>
+</article>

@@ -1,0 +1,12 @@
+<img
+    alt="{{ image.alt }}"
+    class="attachment-{{ size }} size-{{ size }}{% if classes %} {{ classes }}{% endif %}"
+    sizes="{{ image.img_sizes(size) }}"
+    src="{{ image.src(size) }}"
+    srcset="{{ image.srcset(size) }}"
+    {% if image.width %}width="{{ image.width }}"{% endif %}
+    {% if image.height %}height="{{ image.height }}"{% endif %}
+    {% for attr, value in image.loading_attrs %}{% if value %}
+    {{ attr }}="{{ value }}"
+    {% endif %}{% endfor %}
+>

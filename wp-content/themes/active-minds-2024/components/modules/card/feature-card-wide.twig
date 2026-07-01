@@ -1,0 +1,19 @@
+{# TODO: Refactor to allow LINK to be optional, depending on controller. #}
+{# TODO: Further testing needed after refactor that standardized variable names and added pill component #}
+<a class="card feature-card-wide link {{ card.bg_classes }} {{ card.color_classes }} relative col-span-12 flex flex-col md:flex-row items-start md:items-end gap-md lg:gap-lg min-h-[400px] p-md lg:p-lg rounded-xs shadow-collage ignore-in-content-outline" href="{{ card.link.url }}" target="{{ card.link.target }}">
+    {{ get_component('../atoms/pill/pill', '', {
+        color_classes: card.eyebrow_classes ~ ' font-bold md:absolute md:top-md md:left-md lg:left-lg lg:top-lg',
+        text: card.eyebrow,
+    }) }}
+    <section class="order-2 md:order-1">
+        <h3 class="typo-titleLG mb-[4px] line-clamp-4">{{ card.title }}</h3>
+        <p class="typo-p1 line-clamp-6">{{ card.content }}</p>
+    </section>
+    <img
+            class="object-cover w-full md:w-1/2 h-[270px] md:h-[400px] rounded-xs order-1 md:order-2"
+            alt="{{ card.image.alt }}"
+            sizes="{{ card.image.img_sizes('rect-3x2-md') }}"
+            src="{{ card.image.src('rect-3x2-md') }}"
+            srcset="{{ card.image.srcset('rect-3x2-md') }}"
+    >
+</a>

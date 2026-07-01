@@ -1,0 +1,9 @@
+<section class="col-span-6 sm:col-span-4">
+    <div class="{{ bg_class }} {% if bg_class %}p-sm lg:p-md rounded-sm{% endif %} flex flex-col gap-[4px] w-full" style="overflow-x: auto;">
+        {% if label %}
+            <span class="block typo-label normal-case font-semibold {{ label_class }} {% if desc_first %}mb-xs{% endif %}">{{ label }}</span>
+        {% endif %}
+        <p class="{{ stat_class }} {% if desc_first %}order-2{% else %}order-1{% endif %}">{{ stat }}</p>
+        <p class="typo-p1 text-pretty {{ color_class }} {% if desc_first %}order-1{% else %}order-2{% endif %}">{{ desc }}</p>
+    </div>
+</section>

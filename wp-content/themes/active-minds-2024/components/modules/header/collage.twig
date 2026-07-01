@@ -1,0 +1,171 @@
+<div class="{{ bg_color }}">
+    <div class="container grid-std py-[40px] items-center">
+
+    {% if has_single_image %}
+
+        <section class="col-span-12 sm:col-span-7 lg:col-span-8 items-center order-2 sm:order-1">
+            <h{{ heading.level }} class="typo-titleXL mb-xs text-pretty {{ heading.classes }}">
+                {{ heading.text }}
+            </h{{ heading.level }}>
+
+            <p class="typo-lead text-balance {{ content.classes }}">{{ content.content }}</p>
+        </section>
+
+        <section class="col-span-12 sm:col-span-5 lg:col-span-4 order-1 sm:order-2">
+            <div class="flex justify-center mb-xl sm:mb-0 mx-auto">
+            <div class="relative sm:mr-md h-[240px] w-[240px] sm:max-md:w-[190px] sm:max-md:h-[190px] lg:w-[260px] lg:h-[260px] ">
+            {% if variant == "white-single-image" %}
+                <div class="absolute top-[20px] right-[-50px] sm:top-[16px] sm:right-[-32px] md:right-[-46px] lg:right-[-50px] z-20">
+                    {{ get_component('../atoms/shape/square/' ~ shape.type, '', {
+                        classes: shape.color ~ ' h-[139px] w-[139px] sm:max-md:w-[95px] sm:max-md:h-[95px] lg:w-[150px] lg:h-[150px]',
+                    }) }}
+                </div>
+
+                <img
+                    alt="{{ image.square.alt }}"
+                    class="w-full h-full object-cover rounded-[50%] shadow-collage"
+                    sizes="{{ image.square.img_sizes('sq-md') }}"
+                    src="{{ image.square.src('sq-md') }}"
+                    srcset="{{ image.square.srcset('sq-md') }}"
+                >
+            {% endif %}
+            </div>
+            </div>
+        </section>
+
+    {% else %}
+
+        <section class="col-span-12 sm:col-span-6 md:col-span-7 lg:col-span-8 xl:col-span-7 items-center order-2 sm:order-1">
+            <h{{ heading.level }} class="typo-titleXL mb-xs text-pretty {{ heading.classes }}">
+                {{ heading.text }}
+            </h{{ heading.level }}>
+
+            <p class="typo-p1 text-balance {{ content.classes }}">{{ content.content }}</p>
+        </section>
+
+        <section class="col-span-12 sm:col-span-5 md:col-span-5 lg:col-span-4 sm:col-start-8 xl:col-start-9 order-1 sm:order-2 max-sm:mb-md max-w-[26rem]">
+            <div class="relative w-full h-[326px] sm:max-md:h-[235px] lg:h-[352px]">
+                {% if variant == "green-light" %}
+                    <div class="absolute top-[0px] -left-[20px] sm:max-md:-left-[5px] md:-left-[40px] xl:left-[0px] z-0 h-[240px] w-[240px] sm:max-md:w-[170px] sm:max-md:h-[170px] lg:w-[260px] lg:h-[260px]">
+                        {{ get_component('../atoms/shape/square/' ~ shape.upper.type, '', {
+                            classes: shape.upper.color ~ ' h-[240px] w-[240px] sm:max-md:w-[170px] sm:max-md:h-[170px] lg:w-[260px] lg:h-[260px]',
+                        }) }}
+                    </div>
+
+                    <div class="absolute z-10 top-[0px] right-[0px] h-[240px] w-[240px] sm:max-md:w-[170px] sm:max-md:h-[170px] lg:w-[260px] lg:h-[260px] rounded-sm shadow-collage">
+                        <img
+                            src="{{ image.square.src('sq-md') }}"
+                            alt="{{ image.square.alt }}"
+                            class="inline-block h-[240px] w-[240px] sm:max-md:w-[170px] sm:max-md:h-[170px] lg:w-[260px] lg:h-[260px] object-cover rounded-sm"
+                        >
+                    </div>
+
+                    <div class="absolute z-20 bottom-[0px] left-[0px] h-[140px] w-[220px] sm:max-md:w-[170px] sm:max-md:h-[105px] lg:w-[238px] lg:h-[151px] rounded-sm shadow-collage">
+                        <img
+                            src="{{ image.rect.src('rect-3x2-sm') }}"
+                            alt="{{ image.rect.alt }}"
+                            class="inline-block h-[140px] w-[220px] sm:max-md:w-[170px] sm:max-md:h-[105px] lg:w-[238px] lg:h-[151px] object-cover rounded-sm"
+                        >
+                    </div>
+
+                    <div class="absolute bottom-[0px] right-[0px] z-30 h-[139px] w-[139px] sm:max-md:w-[95px] sm:max-md:h-[95px] lg:w-[150px] lg:h-[150px]">
+                        {{ get_component('../atoms/shape/square/' ~ shape.lower.type, '', {
+                            classes: shape.lower.color ~ ' h-[139px] w-[139px] sm:max-md:w-[95px] sm:max-md:h-[95px] lg:w-[150px] lg:h-[150px]',
+                        }) }}
+                    </div>
+                {% endif %}
+
+                {% if variant == "blue-light" %}
+                    <div class="absolute z-10 top-[0px] left-[0px] h-[240px] w-[240px] sm:max-md:w-[170px] sm:max-md:h-[170px] lg:w-[260px] lg:h-[260px] rounded-sm shadow-collage">
+                        <img
+                            src="{{ image.square.src('sq-md') }}"
+                            alt="{{ image.square.alt }}"
+                            class="inline-block h-[240px] w-[240px] sm:max-md:w-[170px] sm:max-md:h-[170px] lg:w-[260px] lg:h-[260px] object-cover rounded-sm"
+                        >
+                    </div>
+
+                    <div class="absolute top-[0px] right-[0px] sm:max-md:-right-[20px] md:-right-[30px] xl:right-[0px] z-0 h-[180px] w-[180px] sm:max-md:w-[135px] sm:max-md:h-[135px] lg:w-[194px] lg:h-[194px]">
+                        {{ get_component('../atoms/shape/square/' ~ shape.upper.type, '', {
+                            classes: shape.upper.color ~ ' h-[180px] w-[180px] sm:max-md:w-[135px] sm:max-md:h-[135px] lg:w-[194px] lg:h-[194px]',
+                        }) }}
+                    </div>
+
+                    <div class="absolute bottom-[0px] left-[0px] sm:-left-[10px] md:max-xl:-left-[20px] z-20 h-[139px] w-[139px] sm:max-md:w-[95px] sm:max-md:h-[95px] lg:w-[150px] lg:h-[150px]">
+                        {{ get_component('../atoms/shape/square/' ~ shape.lower.type, '', {
+                            classes: shape.lower.color ~ ' h-[139px] w-[139px] sm:max-md:w-[95px] sm:max-md:h-[95px] lg:w-[150px] lg:h-[150px]',
+                        }) }}
+                    </div>
+
+                    <div class="absolute z-30 bottom-[0px] right-[0px] h-[140px] w-[220px] sm:max-md:w-[170px] sm:max-md:h-[105px] lg:w-[238px] lg:h-[151px] rounded-sm shadow-collage">
+                        <img
+                            src="{{ image.rect.src('rect-3x2-sm') }}"
+                            alt="{{ image.rect.alt }}"
+                            class="inline-block h-[140px] w-[220px] sm:max-md:w-[170px] sm:max-md:h-[105px] lg:w-[238px] lg:h-[151px] object-cover rounded-sm"
+                        >
+                    </div>
+                {% endif %}
+
+                {% if variant == "blue-dark" %}
+                    <div class="absolute top-[0px] -left-[calc(120px-(100vw/3))] sm:max-md:-left-[15px] md:-left-[50px] xl:left-[0px] z-0 h-[160px] w-[160px]">
+                        {{ get_component('../atoms/shape/square/' ~ shape.upper.type, '', {
+                            classes: shape.upper.color ~ ' h-[160px] w-[160px]',
+                        }) }}
+                    </div>
+
+                    <div class="absolute z-10 top-[0px] right-[0px] h-[160px] w-[245px] sm:max-md:w-[170px] sm:max-md:h-[115px] rounded-sm shadow-collage">
+                        <img
+                            src="{{ image.rect.src('rect-3x2-sm') }}"
+                            alt="{{ image.rect.alt }}"
+                            class="inline-block h-[160px] w-[245px] sm:max-md:w-[170px] sm:max-md:h-[115px] object-cover rounded-sm"
+                        >
+                    </div>
+
+                    <div class="absolute z-20 bottom-[0px] sm:max-md:-bottom-[15px] left-[0px] h-[220px] w-[220px] sm:max-md:w-[160px] sm:max-md:h-[160px] lg:w-[245px] lg:h-[245px] rounded-[50%] shadow-collage">
+                        <img
+                            src="{{ image.square.src('sq-md') }}"
+                            alt="{{ image.square.alt }}"
+                            class="inline-block h-[220px] w-[220px] lg:w-[245px] sm:max-md:w-[160px] sm:max-md:h-[160px] lg:h-[245px] object-cover rounded-[50%]"
+                        >
+                    </div>
+
+                    <div class="absolute bottom-[60px] sm:max-md:bottom-[20px] -right-[calc(120px-(100vw/3))] sm:max-md:-right-[30px] md:-right-[20px] lg:-right-[45px] xl:-right-[10px] z-30 h-[120px] w-[120px] lg:w-[150px] lg:h-[150px]">
+                        {{ get_component('../atoms/shape/square/' ~ shape.lower.type, '', {
+                            classes: shape.lower.color ~ ' h-[120px] w-[120px] lg:w-[150px] lg:h-[150px] rotate-90',
+                        }) }}
+                    </div>
+                {% endif %}
+
+                {% if variant == "white" %}
+                    <div class="absolute z-0 top-[0px] left-[0px] lg:-left-[25px] h-[160px] w-[245px] sm:max-md:h-[115px] sm:max-md:w-[170px] lg:h-[170px] lg:w-[260px] rounded-sm shadow-collage">
+                        <img
+                            src="{{ image.rect.src('rect-3x2-sm') }}"
+                            alt="{{ image.rect.alt }}"
+                            class="inline-block h-[160px] w-[245px] sm:max-md:h-[115px] sm:max-md:w-[170px] lg:h-[170px] lg:w-[260px] object-cover rounded-sm"
+                        >
+                    </div>
+
+                    <div class="absolute top-[20px] sm:max-md:top-[0px] lg:top-[0px] -right-[calc(90px-(100vw/6))] sm:-right-[20px] md:max-lg:-right-[50px] lg:-right-[40px] xl:-right-[0px] z-10 h-[160px] w-[160px] sm:max-md:w-[120px] sm:max-md:h-[120px] lg:h-[172px] lg:w-[172px] rotate-">
+                        {{ get_component('../atoms/shape/square/' ~ shape.upper.type, '', {
+                            classes: shape.upper.color ~ ' h-[160px] w-[160px] sm:max-md:w-[120px] sm:max-md:h-[120px] lg:h-[172px] lg:w-[172px] rotate-[280deg]',
+                        }) }}
+                    </div>
+
+                    <div class="absolute bottom-[43px] sm:max-md:bottom-[20px] -left-[calc(150px-(125vw/3))] sm:max-md:-left-[25px] md:-left-[15px]  z-20 h-[139px] w-[139px] sm:max-md:w-[110px] sm:max-md:h-[110px] lg:w-[150px] lg:h-[150px]">
+                        {{ get_component('../atoms/shape/square/' ~ shape.lower.type, '', {
+                            classes: shape.lower.color ~ '  h-[139px] w-[139px] sm:max-md:w-[110px] sm:max-md:h-[110px] lg:w-[150px] lg:h-[150px]',
+                        }) }}
+                    </div>
+
+                    <div class="absolute z-30 bottom-[0px] right-[0px] h-[200px] w-[200px] sm:max-md:w-[160px] sm:max-md:h-[160px] md:w-[210px] md:h-[210px] lg:w-[245px] lg:h-[245px] rounded-[50%] shadow-collage">
+                        <img
+                            src="{{ image.square.src('sq-md') }}"
+                            alt="{{ image.square.alt }}"
+                            class="inline-block h-[200px] w-[200px] sm:max-md:w-[160px] sm:max-md:h-[160px] md:w-[210px] md:h-[210px] lg:w-[245px] lg:h-[245px] object-cover rounded-[50%]"
+                        >
+                    </div>
+                {% endif %}
+            </div>
+        </section>
+    {% endif %}
+    </div>
+</div>

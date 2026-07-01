@@ -1,0 +1,25 @@
+<section class="card single-card-img-rect {{ card.bg_class }} ignore-in-content-outline">
+    <header class="flex flex-col gap-sm">
+        {% if card.is_linked and not card.content.show_read_more %}<a class="link link-image" href="{{ card.link.url }}" target="{{ card.link.target }}">{% endif %}
+            <img
+                src="{{ card.image.image.src('rect-21x9-md') }}"
+                {#                    srcset="{{ card.image.image.srcset }}"#}
+                {#                    sizes="{{ card.image.image.img_sizes }}"#}
+                alt="{{ card.image.image.alt }}"
+                class="rounded-sm object-cover w-full h-[160px] sm:h-[240px] md:h-auto"
+            >
+        {% if card.is_linked and not card.content.show_read_more %}</a>{% endif %}
+
+        {% if card.is_linked %}<a class="link link-title" href="{{ card.link.url }}" target="{{ card.link.target }}">{% endif %}
+            <h{{ card.heading.level }} class="typo-titleMD {{ card.heading.color_class }} pb-sm">
+                {{ card.heading.text }}
+            </h{{ card.heading.level }}>
+        {% if card.is_linked %}</a>{% endif %}
+    </header>
+
+    <section>
+        {{ get_component('card/single-card', 'shared-content', {
+            card: card,
+        }) }}
+    </section>
+</section>
