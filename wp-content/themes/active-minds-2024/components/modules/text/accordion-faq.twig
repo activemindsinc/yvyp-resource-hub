@@ -1,0 +1,48 @@
+<div
+        class="col-span-12 flex flex-col max-sm:mx-[min(-1em,(100vw-100%)/-2)] ignore-in-content-outline"
+        data-accordion="collapse"
+        data-inactive-classes="isClosed"
+        data-active-classes="bg-blue-light/50 isOpen"
+>
+    {% for item in items %}
+        <section class="border-solid border-t-[1px] border-blue-medium">
+            <h{{ heading_level }} class="typo-lead text-blue-dark hover:text-blue-medium">
+                <button
+                        id="accordion-{{ accordion_id }}-header-{{ item.id }}"
+                        data-accordion-target="#accordion-{{ accordion_id }}-content-{{ item.id }}"
+                        aria-expanded="true"
+                        aria-controls="accordion-{{ accordion_id }}-content-{{ item.id }}"
+                        class="flex flex-row w-full justify-between items-center text-left rounded-xs px-lg py-md lg:py-lg group isClosed"
+                >
+                    {{ item.heading }}
+                    <span class="text-[32px] lg:text-[40px] text-blue-medium/50 ml-sm lg:ml-lg">
+                        <i class="group-[.isOpen]:hidden fa-solid fa-circle-plus"></i>
+                        <i class="hidden group-[.isOpen]:block fa-solid fa-circle-minus"></i>
+                    </span>
+                </button>
+            </h{{ heading_level }}>
+            <div
+                    id="accordion-{{ accordion_id }}-content-{{ item.id }}"
+                    aria-labelledby="accordion-{{ accordion_id }}-header-{{ item.id }}"
+                    class="hidden overflow-hidden transition-[max-height] duration-300 ease-in-out flex flex-col bg-blue-light/50 gap-sm px-lg pb-md lg:pb-lg mb-sm"
+            >
+                {# TODO: Adjust styles for WYSIWYG content after Controller built, if needed. #}
+                <div class="{{ wysiwyg_classes }} text-pretty">
+                    {{ item.content }}
+                </div>
+                {% if item.link %}
+                    {{ get_component('cta/button', 'text', {
+                        btn: {
+                            color_classes: 'hover:text-blue-dark',
+                            link: {
+                                url: item.link.url,
+                                target: item.link.target,
+                                title: item.link.title,
+                            }
+                        }
+                    }) }}
+                {% endif %}
+            </div>
+        </section>
+    {% endfor %}
+</div>

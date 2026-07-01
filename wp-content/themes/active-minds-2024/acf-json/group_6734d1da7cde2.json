@@ -1,0 +1,56 @@
+{
+    "key": "group_6734d1da7cde2",
+    "title": "Helper\/Narrow Rect Shape (No Tab)",
+    "fields": [
+        {
+            "key": "field_6734d1da8151d",
+            "label": "Narrow Rect Shape",
+            "name": "narrow_rect_shape",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "All icons can be previewed in your design system.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "arrow": "arrow",
+                "bubbles": "bubbles",
+                "curl": "curl",
+                "curl-2": "curl-2",
+                "rays": "rays",
+                "zigzag": "zigzag"
+            },
+            "default_value": "arrow",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "allow_in_bindings": 1,
+            "ui": 1,
+            "ajax": 0,
+            "placeholder": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "post"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": false,
+    "description": "Manages content container width for given components",
+    "show_in_rest": 0,
+    "modified": 1731519820
+}

@@ -1,0 +1,162 @@
+<header class="primary-header bg-blue-dark lg:bg-white">
+    <div class="container h-[75px] lg:h-[180px] py-[15px] lg:py-[20px] flex flex-row gap-[22px] lg:justify-between items-center">
+        <section class="flex lg:hidden shrink grow-0 h-full align-middle"> {# change h-full to make it work with the design before user scrolls #}
+            <a class="link link-logo link-mobile" href="{{ context.site.url }}" class="inline-block">
+                <img
+                    src="{{ get_image(mobile_logo).src('sq-sm') }}"
+                    alt="{{ __('Active Minds Logo', 'am2024') }}"
+                    class="h-full w-auto border-0 rounded-[4px]"
+                >
+            </a>
+        </section>
+        <section class="hidden lg:flex shrink grow-0 h-full items-center">
+            <a class="link link-logo link-desktop" href="{{ context.site.url }}" class="inline-block">
+                <img
+                    src="{{ get_image(desktop_logo).src('rect-3x1-sm') }}"
+                    alt="{{ __('Active Minds Logo', 'am2024') }}"
+                    class="h-[90px] xl:h-[115px] w-auto border-0 inline-block"
+                >
+            </a>
+        </section>
+        <section class="lg:hidden shrink-0 grow text-white">
+            <ul class="flex flex-row w-full justify-end items-center gap-md md:gap-xl typo-label">
+                <li><a
+                    href="{{ classy_settings.primary_campaign_param }}"
+                    class="link link-donate flex flex-col items-center"
+                >
+                    <span class="inline-block text-[20px] mb-xs"><i class="fa-solid fa-heart"></i></span>
+                    {{ _e('Donate', 'am2024') }}
+                </a></li>
+
+                <li><button
+                    {# Flowbite Drawer initialized in script.js #}
+                    aria-controls="nav-mobile"
+                    class="flex flex-col items-center"
+                    id="mobile-nav-search-button"
+                >
+                    <span class="inline-block text-[20px] mb-xs"><i class="fa-solid fa-magnifying-glass"></i></span>
+                    {{ __('Search', 'am2024') }}
+                </button></li>
+
+                <li><button
+                    {# Flowbite Drawer initialized in script.js #}
+                    aria-controls="nav-mobile"
+                    class="flex flex-row gap-xs justify-between"
+                    id="mobile-nav-menu-button"
+                >
+                    <span class="sr-only">{{ _e('Menu', 'am2024') }}</span>
+                    <span class="inline-block text-[35px]"><i class="fa-solid fa-bars"></i></span>
+                </button></li>
+            </ul>
+        </section>
+
+        {# TODO - If 'backdrop' overlay for mobile menu tray is desired, will need to overrive values in JS. See: https://flowbite.com/docs/components/drawer/#example  #}
+        <nav id="nav-mobile" class="fixed top-[0px] right-[0px] z-[99] h-screen w-full sm:max-w-[320px] px-[32px] pt-[80px] overflow-y-auto transition-transform translate-x-full bg-blue-dark text-white peer">
+            <button type="button" data-drawer-hide="nav-mobile" aria-controls="nav-mobile" class="absolute top-sm right-lg inline-flex items-center justify-center text-[45px] cursor-pointer" >
+                <i class="fa-solid fa-xmark"></i>
+                <span class="sr-only">Close menu</span>
+            </button>
+
+            {# SEARCH #}
+            <form class="flex flex-col" action="{{ context.site.site_url }}" method="get">
+                <label for="s" class="typo-label font-normal tracking-[1px] mb-xs text-green-medium">{{ _e('Search', 'am2024') }}</label>
+                <div class="relative">
+                    <input
+                        class="text-grey h-[34px] w-full pl-md rounded-[50px]"
+                        id="nav-mobile-search-input"
+                        name="s"
+                        placeholder="{{ _x('Search', 'input placeholder', 'am2024' ) }}"
+                        type="search"
+                        value="{{ fn('get_search_query') }}"
+                    >
+
+                    <button
+                        aria-label="{{ _e('Submit search', 'am2024')|esc_attr }}"
+                        class="flex justify-center items-center absolute h-[34px] w-[34px] top-0 right-0 mr-sm"
+                        type="submit"
+                    >
+                        <svg width="18" height="18" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10.3134 19.6518C15.4571 19.6518 19.6269 15.482 19.6269 10.3383C19.6269 5.19467 15.4571 1.0249 10.3134 1.0249C5.16977 1.0249 1 5.19467 1 10.3383C1 15.482 5.16977 19.6518 10.3134 19.6518Z" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M17.4776 16.7861L25 24.3085" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+
+            {# MAIN MENU #}
+            <div data-accordion="collapse">
+            {% for section in main_menu_sections %}
+                {% set section_index = loop.index %}
+                <h1 class="typo-label font-normal mb-xs mt-md text-green-medium tracking-[1px]">{{ section.section_label }}</h1>
+
+                {{ get_component('header/primary-header', 'mobile-menu-subsection', {
+                    section_index: section_index,
+                    section: section,
+                }) }}
+
+            {% endfor %}
+            </div>
+        </nav>
+        {# TODO: Fix backdrop for mobile menu try. Tried adding a backdrop manually, but still cannot figure out transitions to make this less jarring.  #}
+{#        <div id="nav-mobile-backdrop" class="z-10 bg-black/80 opacity-0 starting:dialog:opacity-0 fixed top-[0px] left-full peer-[.transform-none]:left-[0px] h-screen w-screen inset-0 transition-all transition-discrete ease-in-out duration-300 shadow-collage"></div>#}
+
+        <nav id="nav-desktop" class="hidden lg:flex lg:flex-row gap-[20px] items-center grow-0"  aria-label="{{ fn('bloginfo', 'name')|esc_attr }}">
+            <ul class="flex flex-row gap-md text-blue-dark text-[18px]/[140%] font-semibold">
+                {% for section in main_menu_sections %}
+                    <li>
+                        <button
+                            {# Flowbite Dropdowns initialized in script.js #}
+                            aria-controls="mega-menu-panel-{{ loop.index }}"
+                            aria-expanded="false"
+                            class="cursor-pointer flex flex-row gap-xs justify-between w-full rounded-xs hover:bg-green-light py-[4px] px-[6px] xl:px-[12px]"
+                        >
+                            <span>{{ section.section_label }}</span>
+                            <span class="inline-block"><i class="fa-solid fa-angle-down"></i></span>
+                        </button>
+
+                        {{ get_component('header/primary-header', 'desktop-menu-panel', {
+                            loop: loop,
+                            section: section,
+                        }) }}
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <button
+                {# Flowbite Dropdown initialized in script.js #}
+                aria-controls="mega-menu-panel-search"
+                aria-expanded="false"
+                aria-label="{{ __('Open search panel', 'am2024') }}"
+                class="inline-block text-blue-dark text-[18px]/[140%] font-semibold p-sm"
+                id="desktop-nav-search-button"
+            >
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+            <div
+                class="w-full hidden z-[99] bg-transparent"
+                id="mega-menu-panel-search"
+            >
+                {# overflow-y-hidden to clip top of box shadow #}
+                <div class="relative overflow-y-hidden pb-md">
+                    <div class="container pt-xl pb-[60px] bg-white shadow-collage rounded-b-sm">
+                        {{ fn('get_search_form') }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="inline-block">
+                {{ get_component('cta/button', 'md', {
+                    btn: {
+                        color_classes: 'text-gray bg-green-dark hover:bg-green-medium',
+                        link: {
+                            url: classy_settings.primary_campaign_param,
+                            target: '_self',
+                            title: __(classy_settings.primary_button_text, 'am2024'),
+                        }
+                    }
+                }) }}
+            </div>
+        </nav>
+    </div>
+</header>

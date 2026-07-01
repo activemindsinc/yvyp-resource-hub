@@ -1,0 +1,128 @@
+<div class="primary-footer bg-gray py-xl lg:py-[40px] text-white">
+    <div class="container lg:grid lg:grid-cols-12 lg:gap-x-[30px] lg:items-center">
+        <section class="text-center lg:col-span-4 lg:col-start-9 lg:flex lg:flex-row">
+            <a href="{{ context.site.url }}" class="link link-logo inline-block shrink-0 lg:mr-md">
+                <img
+                  src="{{ get_image(footer.logo).src('rect-3x2-sm') }}"
+                  alt="{{ __('Active Minds Logo', 'am2024') }}"
+                  class="h-[92px] w-auto"
+                >
+            </a>
+
+            <div class="hidden lg:flex">
+                <div class="flex flex-col text-[14px] leading-[1.3] text-left [&>p]:mb-xs">
+                    {{ footer.charity_details }}
+                </div>
+            </div>
+        </section>
+
+        <section class="my-md py-md border-y-[1px] border-white/50 lg:col-span-5 lg:row-start-5 lg:border-none lg:py-[0px] lg:my-[0px]">
+            <ul class="flex flex-row gap-xs lg:gap-lg align-middle justify-center lg:justify-start">
+                {% for row in footer.social_icons  %}
+                    <li>
+                        <a
+                            href="{% if row.link_type == "email" %}mailto:{{ row.email }}{% else %}{{ row.link.url }}{% endif %}"
+                            aria-label="{{ row.aria_label }}"
+                            target="_blank"
+                            class="link link-social link-icon-{{ loop.index }} p-xs sm:p-sm sm:[&>svg]:h-[1.3em] lg:[&>svg]:h-[1em] lg:p-[0px]"
+                        >{{ row.icon }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        {# Primary Footer Nav Section #}
+        <section class="grid grid-cols-2 gap-md lg:grid-cols-8 lg:col-span-8 lg:row-start-1 lg:row-span-3">
+            <div class="lg:col-span-2">
+                <p class="typo-label pb-xs text-green-medium">{{ footer.column_1_heading }}</p>
+
+                <ul class="flex flex-col gap-xs typo-p2">
+                    {% for item in menus.primary_footer_1.items %}
+                        <li class="{{ item.classes|join(' ') }}">
+                            <a
+                                href="{{ item.link }}"
+                                class="link link-col1-{{ loop.index }} underline hover:underline-offset-[2px] transition"
+                                {{ item.is_target_blank ? 'target="_blank"' }}
+                            >{{ item.title }}</a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="lg:col-span-2">
+                <p class="typo-label pb-xs text-green-medium">{{ footer.column_2_heading }}</p>
+
+                <ul class="flex flex-col gap-xs typo-p2">
+                    {% for item in menus.primary_footer_2.items %}
+                        <li class="{{ item.classes|join(' ') }}">
+                            <a
+                                href="{{ item.link }}"
+                                class="link link-col2-{{ loop.index }} underline hover:underline-offset-[2px] transition"
+                                {{ item.is_target_blank ? 'target="_blank"' }}
+                            >{{ item.title }}</a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="col-span-2 lg:col-span-4 lg:text-balance">
+                <p class="typo-label pb-xs text-green-medium">{{ footer.column_3_heading }}</p>
+
+                <div class="typo-p2">{{ footer.column_3_content }}</div>
+
+                {% if footer.column_3_link %}
+                    {{ get_component('cta/button', 'sm', {
+                        btn: {
+                            color_classes: 'mt-xs bg-transparent text-white border-white border-[2px] hover:bg-white hover:border-gray hover:text-gray',
+                            link: {
+                                is_external: false,
+                                title: footer.column_3_link.title,
+                                url: footer.column_3_link.url,
+                                target: footer.column_3_link.target,
+                            }
+                        }
+                    }) }}
+                {% endif %}
+            </div>
+        </section>
+
+        <section class="my-md pt-md lg:pt-[0px] border-t-[1px] border-white/50 lg:border-none lg:row-start-2 lg:col-start-9 lg:col-span-4">
+            <div class="flex flex-row gap-xs align-middle justify-center lg:justify-start mb-md lg:relative lg:-left-xs">
+                {% for row in footer.charity_logos %}
+                    {% set img = get_post(row.logo) %}
+                    <a class="link link-charity link-logo-{{ loop.index }}" href="{{ row.link }}" class="shrink-0 inline-block">
+                        <img
+                            src="{{ img.src('thumbnail') }}"
+                            alt="{{ img.alt }}"
+                            class="h-[75px] w-[75px] inline-block"
+                        >
+                    </a>
+                {% endfor %}
+            </div>
+
+            <div class="typo-p3 text-center [&>p]:mb-xs lg:hidden">
+                {{ footer.charity_details }}
+            </div>
+        </section>
+
+        <section class="mb-md lg:mb-[0px] lg:col-span-4 lg:row-start-5">
+            <ul class="flex flex-row gap-xs typo-p3 justify-center lg:justify-end">
+                {% for item in menus.legal.items %}
+                    <li class="{{ item.classes|join(' ') }}">
+                        <a
+                            href="{{ item.link }}"
+                            class="link link-legal link-item-{{ loop.index}} underline hover:underline-offset-[2px] transition"
+                            {{ item.is_target_blank ? 'target="_blank"' }}
+                        >{{ item.title }}</a>
+                    </li>
+                    {% if not loop.last %}
+                    <span class="mx-xs">•</span>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        </section>
+
+        <p class="typo-p3 text-center lg:text-right lg:row-start-5 lg:col-span-3">&copy; Active Minds 2003-{{ now|date('Y') }}</p>
+        <div class="hidden lg:block col-span-12 row-start-4 my-lg border-b-[1px] border-white/50 "></div>
+    </div>
+</div>

@@ -1,0 +1,103 @@
+{
+    "key": "group_67d5c96025216",
+    "title": "Classy Settings",
+    "fields": [
+        {
+            "key": "field_67d5c960286b8",
+            "label": "Classy Settings",
+            "name": "classy_settings",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_67d5c96029a5f",
+                    "label": "Primary Donation Campaign",
+                    "name": "",
+                    "aria-label": "",
+                    "type": "tab",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "placement": "left",
+                    "endpoint": 0,
+                    "selected": 0
+                },
+                {
+                    "key": "field_67d86e2a119f8",
+                    "label": "Primary Donate Button Text",
+                    "name": "primary_button_text",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "Donate",
+                    "maxlength": "",
+                    "allow_in_bindings": 1,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_67d5c9f66dcf0",
+                    "label": "Primary Campaign Parameter",
+                    "name": "primary_campaign_param",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "The Classy \"campaign parameter\" to use for the PRIMARY Donate button in the header across the website. <br\/>\r\n<br\/>\r\nThis can be found on the \"Install\" section of a Classy Studio \"Embedded Form\" campaign. Typically, this is your \"General Donation\" campaign, and can be changed for specific initiatives or donor campaigns. <br\/>\r\n<br\/>\r\nMore information can be found in the <a href=\"https:\/\/support.classy.org\/s\/article\/embed-a-donation-form-on-your-website#add-the-form-to-your-website\" target=\"_blank\">Classy Support Documentation<\/a>",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 1,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "acf-options-classy-settings"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1742237302
+}

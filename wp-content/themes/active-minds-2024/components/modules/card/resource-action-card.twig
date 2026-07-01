@@ -1,0 +1,55 @@
+{% if card.show_action_link %}
+    <a class="link link-action" href="{{ card.link }}" aria-label="{{ __("Let's get started", "am2024") }}">
+{% endif %}
+
+<article
+    class="card p-[16px] rounded-sm bg-green-medium shadow-actionCard ignore-in-content-outline resource-action-card-item {% if show_hover %} group {% endif %}"
+>
+    <header class="flex space-between gap-[16px] mb-[16px] w-full">
+        <div>
+            {% if card.primary_rh_term %}
+                {{ get_component('../atoms/pill/pill', '', {
+                    color_classes: 'bg-white/75',
+                    text: card.primary_rh_term.name,
+                }) }}
+            {% endif %}
+        </div>
+        <div class="ml-auto shrink-0">
+            {% if not card.show_action_link %}
+                <div class="flex flex-row gap-[8px] place-items-center">
+                    <p class="typo-label">{{ __("Estimated Action Time:", "am2024") }}</p>
+            {% endif %}
+
+                    {{ get_component('../atoms/pill/pill', '', {
+                        color_classes: 'bg-white/75',
+                        icon: "clock",
+                        icon_classes: "h-[16px] w-[16px] inline",
+                        icon_before_text: true,
+                        text: card.meta.action_details_duration_type
+                    }) }}
+            {% if not card.show_action_link %}
+                </div>
+            {% endif %}
+        </div>
+    </header>
+
+    <section class="rounded-sm bg-white text-gray p-[24px]">
+        <p>{{ card.meta.action_details_description }}</p>
+
+        {% if card.show_action_link %}
+            <div class="flex flex-row w-full gap-[12px] place-items-center">
+                <span class="typo-btnSM text-blue-dark my-[24px] grow-0 shrink-0 {# w-[125px] md:w-[140px] #}">{{ __("Let's get started", "am2024") }}</span>
+                <span class="resource-action-card--arrow inline-block w-[calc(100%-137px)] md:w-[calc(100%-152px)] h-[18px]">
+                    {{ get_component('../atoms/shape/misc/arrow', '', {
+                        classes: 'w-full h-full text-blue',
+                    }) }}
+                </span>
+            </div>
+        {% endif %}
+    </section>
+
+</article>
+
+{% if card.show_action_link %}
+    </a>
+{% endif %}

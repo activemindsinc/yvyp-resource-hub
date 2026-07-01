@@ -1,0 +1,20 @@
+<div class="grid-std">
+    {% for column in columns %}
+
+    <div class="mb-lg md:mb-0 {{ column.classes }}">
+
+        {% for component in column.components %}
+
+        <div
+            {% if component.args.element_id %}id="{{ component.args.element_id }}"{% endif %}
+            class="{{ component.class_name }} {{ component.args.spacing.padding_top }} {{  component.args.spacing.padding_bottom }} {{ component.args.spacing.margin_bottom }} {{ component.args.css_classes }}"
+        >
+            {{ component.rendered }}
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endfor %}
+</div>

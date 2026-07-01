@@ -1,0 +1,29 @@
+{% if content.eyebrow %}
+  {{ content.eyebrow }}
+{% endif %}
+
+<h{{ heading.level }}>{{ heading.text }}</h{{ heading.level }}>
+
+{{ content.content }}
+
+<a class="link link-title" href="{{ link.url }}" target="{{ link.target }}">{{ link.title }}</a>
+
+{% if image_1_link %}
+<a class="link link-image-1" href="{{ image_1_link.url }}" target="{{ image_1_link.target }}">
+{% endif %}
+  <img
+    alt="{{ image_1.alt }}"
+    sizes="{{ image_1.img_sizes }}"
+    src="{{ image_1.src('rect-2x3-sm') }}"
+    srcset="{{ image_1.srcset }}"
+  >
+{% if image_1_link %}
+</a>  
+{% endif %}
+
+<img
+  alt="{{ image_2.alt }}"
+  sizes="{{ image_2.img_sizes }}"
+  src="{{ image_2.src('square-sm') }}"
+  srcset="{{ image_2.srcset }}"
+>

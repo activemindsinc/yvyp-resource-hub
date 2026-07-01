@@ -1,0 +1,30 @@
+/**
+ * Custom styles to immediately follow Tailwind’s `components` layer
+ *
+ * “Add more opinionated, complex classes like buttons, form controls, alerts,
+ * etc; the sort of pre-built components you often see in other frameworks that
+ * you might need to override with utility classes.”
+ *
+ * — from https://tailwindcss.com/docs/plugins#adding-components
+ */
+
+
+.wysiwyg {
+	overflow-x: auto;
+}
+
+.wysiwyg > .alignwide {
+	@apply max-w-full;
+}
+
+.wysiwyg > .alignfull {
+	@apply max-w-none;
+}
+
+.wysiwyg > .alignleft {
+	@apply float-left mr-[20px];
+}
+
+.wysiwyg > .alignright {
+	@apply float-right ml-[20px];
+}

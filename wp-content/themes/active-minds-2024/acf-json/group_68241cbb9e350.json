@@ -1,0 +1,507 @@
+{
+    "key": "group_68241cbb9e350",
+    "title": "Resource Settings",
+    "fields": [
+        {
+            "key": "field_68241cbba06f0",
+            "label": "Resources Settings",
+            "name": "resources_settings",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_69b701e4ad02b",
+                    "label": "YVYP Breadcrumbs",
+                    "name": "",
+                    "aria-label": "",
+                    "type": "tab",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "placement": "left",
+                    "endpoint": 0,
+                    "selected": 0
+                },
+                {
+                    "key": "field_69b747ee75334",
+                    "label": "Example",
+                    "name": "",
+                    "aria-label": "",
+                    "type": "message",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "message": "<img class=\"component-preview\" src=\"\/wp-content\/themes\/active-minds-2024\/img\/previews\/yvyp-breadcrumb.png\" alt=\"YVYP Breadcrumb example\">",
+                    "new_lines": "wpautop",
+                    "esc_html": 0
+                },
+                {
+                    "key": "field_69b70122ad02a",
+                    "label": "YVYP Breadcrumb",
+                    "name": "yvyp_breadcrumb",
+                    "aria-label": "",
+                    "type": "link",
+                    "instructions": "Specify the text and the link to the YVYP Hub Breadcrumb that will show up on the All Video Stories page, the YVYP Taxonomy landing page, and the hero of the Single Video Story page",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "allow_in_bindings": 0
+                },
+                {
+                    "key": "field_69b706463afe7",
+                    "label": "Video Stories Breadcrumb",
+                    "name": "video_stories_breadcrumb",
+                    "aria-label": "",
+                    "type": "link",
+                    "instructions": "Specify the text video stories breadcrumb text and the link to the All Video Stories for the breadcrumb on the single story and the all video stories page",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "allow_in_bindings": 0
+                },
+                {
+                    "key": "field_69b747ac75333",
+                    "label": "Breadcrumb YVYP Logo",
+                    "name": "breadcrumb_yvyp_logo",
+                    "aria-label": "",
+                    "type": "image",
+                    "instructions": "Select an image that will work work as a 2:1 aspect ratio. This is used in the hero of the All Stories and taxonomy term archive.",
+                    "required": 1,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_68241d1910ebd",
+                                "operator": "==",
+                                "value": "1"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "library": "all",
+                    "min_width": "",
+                    "min_height": "",
+                    "min_size": "",
+                    "max_width": "",
+                    "max_height": "",
+                    "max_size": "",
+                    "mime_types": "",
+                    "allow_in_bindings": 1,
+                    "preview_size": "rect-2x1-md"
+                },
+                {
+                    "key": "field_69b70111ad029",
+                    "label": "YVYP Shared Footer CTA",
+                    "name": "",
+                    "aria-label": "",
+                    "type": "tab",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "placement": "left",
+                    "endpoint": 0,
+                    "selected": 0
+                },
+                {
+                    "key": "field_68241d1910ebd",
+                    "label": "Show CTA",
+                    "name": "show_cta",
+                    "aria-label": "",
+                    "type": "true_false",
+                    "instructions": "Turn on\/off the CTA shown on the YVYP pages (it will not show on the YVYP landing page)\r\n<br><img src=\"\/wp-content\/themes\/active-minds-2024\/img\/previews\/yvyp-footer-cta.png\" alt=\"Example\" class=\"component-preview\">",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "message": "",
+                    "default_value": 1,
+                    "allow_in_bindings": 0,
+                    "ui_on_text": "",
+                    "ui_off_text": "",
+                    "ui": 1
+                },
+                {
+                    "key": "field_68241d3310ebe",
+                    "label": "CTA Image",
+                    "name": "cta_image",
+                    "aria-label": "",
+                    "type": "image",
+                    "instructions": "Select an image that will work work as a 2:1 aspect ratio.",
+                    "required": 1,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_68241d1910ebd",
+                                "operator": "==",
+                                "value": "1"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "library": "all",
+                    "min_width": "",
+                    "min_height": "",
+                    "min_size": "",
+                    "max_width": "",
+                    "max_height": "",
+                    "max_size": "",
+                    "mime_types": "",
+                    "allow_in_bindings": 1,
+                    "preview_size": "rect-2x1-md"
+                },
+                {
+                    "key": "field_68241d4310ebf",
+                    "label": "CTA Text",
+                    "name": "cta_text",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_68241d1910ebd",
+                                "operator": "==",
+                                "value": "1"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "A collection of mental health resources for youth and young adults who are looking to begin or grow as a mental health leader.",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_69b70246ad02c",
+                    "label": "CTA Link",
+                    "name": "cta_link",
+                    "aria-label": "",
+                    "type": "link",
+                    "instructions": "Specify the CTA button URL and text",
+                    "required": 1,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_68241d1910ebd",
+                                "operator": "==",
+                                "value": "1"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "allow_in_bindings": 0
+                },
+                {
+                    "key": "field_69a1624f994d5",
+                    "label": "YVYP Single Resource Template",
+                    "name": "",
+                    "aria-label": "",
+                    "type": "tab",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "placement": "left",
+                    "endpoint": 0,
+                    "selected": 0
+                },
+                {
+                    "key": "field_69b6fadd52d5e",
+                    "label": "Action Heading",
+                    "name": "action_heading",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "The large heading above the action, when an action is available.",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "Next Step? Take Action.",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_68241cbba29a5",
+                    "label": "Related Posts Heading",
+                    "name": "related_posts_heading",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Heading for the related resources footer section",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "Related Resources",
+                    "maxlength": "",
+                    "allow_in_bindings": 1,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_68241cbba2d9e",
+                    "label": "Related Posts Link Text",
+                    "name": "related_posts_link_text",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Text for the link to all resources in the related resources footer section",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "View All Resources",
+                    "maxlength": "",
+                    "allow_in_bindings": 1,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_6904b3cba1d39",
+                    "label": "Related Posts Link URL",
+                    "name": "related_posts_link_url",
+                    "aria-label": "",
+                    "type": "url",
+                    "instructions": "Select the link target for all resources (Resource Hub page)",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": ""
+                },
+                {
+                    "key": "field_69b7472875332",
+                    "label": "YVYP Single Video Story Template",
+                    "name": "",
+                    "aria-label": "",
+                    "type": "tab",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "placement": "left",
+                    "endpoint": 0,
+                    "selected": 0
+                },
+                {
+                    "key": "field_69c9a0be49542",
+                    "label": "More Stories Link",
+                    "name": "more_stories_link",
+                    "aria-label": "",
+                    "type": "link",
+                    "instructions": "The \"More Stories\" link for the \"View All\" link in the \"More Stories\" section of a single video story post footer on mobile",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "allow_in_bindings": 0
+                },
+                {
+                    "key": "field_69b716f9bc924",
+                    "label": "More Stories Text",
+                    "name": "more_stories_text",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "The \"More Stories\" heading for the \"More Stories\" section of a single video story post footer",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "More Stories",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_69c9df407cf4e",
+                    "label": "All Actions",
+                    "name": "",
+                    "aria-label": "",
+                    "type": "tab",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "placement": "top",
+                    "endpoint": 0,
+                    "selected": 0
+                },
+                {
+                    "key": "field_69c9df4e7cf4f",
+                    "label": "Actions Cache TTL",
+                    "name": "actions_cache_ttl",
+                    "aria-label": "",
+                    "type": "number",
+                    "instructions": "Specify the number of seconds to cache all actions for any instance of List\/All Actions component.",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": 86400,
+                    "min": 0,
+                    "max": 604800,
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "step": "",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_69b978ee217c4",
+                    "label": "Other Resources",
+                    "name": "",
+                    "aria-label": "",
+                    "type": "tab",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "placement": "top",
+                    "endpoint": 0,
+                    "selected": 0
+                },
+                {
+                    "key": "field_69b978f9217c5",
+                    "label": "Placeholder for future resource settings",
+                    "name": "",
+                    "aria-label": "",
+                    "type": "message",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "message": "",
+                    "new_lines": "wpautop",
+                    "esc_html": 0
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "acf-options-resources-settings"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "display_title": "",
+    "modified": 1774837688
+}

@@ -1,0 +1,40 @@
+<div class="secondary-footer bg-blue-dark py-[40px] lg:py-[80px] text-white">
+    <div class="container flex flex-col gap-[40px] lg:gap-[80px] xl:gap-[160px] lg:flex-row lg:justify-between">
+        <section class="grow-0 shrink-0 lg:w-[calc(50%-80px)] xl:w-[calc(50%-160px)]">
+            <p class="typo-label mb-md">
+                {{ footer.newsletter_subscribe_heading }}
+            </p>
+            {{ footer.subscribe_form_embed }}
+        </section>
+
+        <section class="grow-0 shrink-0 lg:w-[calc(50%-80px)] xl:w-[calc(50%-160px)]">
+            <p class="typo-label mb-xs">{{ footer.menu_heading }}</p>
+
+            <ul class="typo-p1 mb-xs">
+                {% for item in menus.secondary_footer.items %}
+                    <li class="border-t-[1px] border-white {{ item.classes|join(' ') }}">
+                        <a
+                            href="{{ item.link }}"
+                            class="link item-{{ loop.index }} text-white/90 hover:text-white py-xs flex flex-row gap-md justify-between w-[calc(100%-4px)] hover:w-full transition"
+                            {{ item.is_target_blank ? 'target="_blank"' }}
+                        >
+                            <span class="inline-block">{{ item.title }}</span>
+                            <span class="inline-block"><i class="fa-solid fa-arrow-right"></i></span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            {{ get_component('cta/button', 'md', {
+                btn: {
+                    color_classes: 'text-gray bg-green-dark hover:bg-green-medium w-full text-center',
+                    link: {
+                        url: classy_settings.primary_campaign_param,
+                        target: '_self',
+                        title: __('Make a Donation', 'am2024'),
+                    }
+                }
+            }) }}
+        </section>
+    </div>
+</div>

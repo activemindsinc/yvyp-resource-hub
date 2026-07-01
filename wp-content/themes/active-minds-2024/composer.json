@@ -1,0 +1,19 @@
+{
+  "name": "activemindsinc/active-minds-2024",
+  "autoload": {
+    "psr-4": {
+      "ActiveMinds\\": [
+        "src/"
+      ]
+    }
+  },
+  "require": {
+    "timber/timber": "^v2.2.0",
+    "pfaciana/tiny-html-minifier": "^3.0.0"
+  },
+  "config": {
+    "allow-plugins": {
+      "composer/installers": true
+    }
+  }
+}

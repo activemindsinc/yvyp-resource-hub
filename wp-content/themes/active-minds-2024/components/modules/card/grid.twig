@@ -1,0 +1,27 @@
+{% if heading.text %}
+    <h{{ heading.level }} class="typo-titleXL text-blue-dark mb-md">{{ heading.text }}</h{{ heading.level }}>
+{% endif %}
+
+{% if content %}
+    <div class="{{ wysiwyg_classes }} mb-md">
+        {{ content }}
+    </div>
+{% endif %}
+
+<div class="flex flex-row flex-wrap justify-center gap-lg ignore-in-content-outline"> {# start of first row #}
+    {% for card in cards %}
+        <div class="min-w-[220px]{{ card_container_classes }}">
+            {% if variant == 'plain-img' %}
+                {{ get_component('card/feature-card', 'plain', {
+                    card: card
+                }) }}
+            {# TODO: Finish adding variants, will need ACF & Controller updates #}
+            {% else %}
+                {{ get_component('card/feature-card', variant, {
+                    card: card
+                }) }}
+            {% endif %}
+        </div>
+    {% endfor %}
+</div> {# end of row #}
+

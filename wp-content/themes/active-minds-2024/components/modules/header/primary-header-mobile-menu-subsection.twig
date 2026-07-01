@@ -1,0 +1,31 @@
+<ul class="primary-header-mobile-menu-subsection flex flex-col">
+    {% for ss in section.subsections %}
+    {% set ss_index = loop.index %}
+    <li>
+        <div
+            data-accordion-target="#mobile-menu-section-{{ section_index }}-{{ ss_index }}"
+            aria-controls="mobile-menu-section-{{ section_index }}-{{ ss_index }}"
+            aria-expanded="false"
+            class="flex flex-col py-[4px] border-solid border-t-[1px] {% if loop.last %}border-b-[1px]{% endif %} border-green-medium"
+        >
+            <button class="flex flex-row justify-between typo-p1 font-normal">
+                <p>{{ ss.subsection_label }}</p>
+                <span data-accordion-icon class="inline-block rotate-180" ><i class="fa-solid fa-angle-up"></i></span>
+            </button>
+            <ul id="mobile-menu-section-{{ section_index }}-{{ ss_index }}" class="hidden flex flex-col z-20 ml-sm my-xs">
+                {% set menu = fn('Timber::get_menu', ss.subsection_menu) %}
+                {% for item in menu.items %}
+                    <li class="leading-none text-balance {% if not loop.last %}mb-xs{% endif %} {{ item.classes|join(' ') }}">
+                        <a
+                                href="{{ item.link }}"
+                                class="link link-item-{{ loop.index }} hover:underline transition font-normal typo-p2"
+                                {{ item.is_target_blank ? 'target="_blank"' }}
+                        >{{ item.title }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+    </li>
+    {% endfor %}
+</ul>

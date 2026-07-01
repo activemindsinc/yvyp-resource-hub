@@ -1,0 +1,19 @@
+<a
+    class="
+        button-text
+        link
+        link-button
+        inline-block typo-titleXS
+        text-gray underline underline-offset-[2px] hover:underline-offset-[4px]
+        {{ btn.color_classes }} transition-all duration-300 ease-in-out
+        "
+    href="{{ btn.link.url }}"
+    target="{{ btn.link.target }}"
+>
+    {% if btn.link.is_external %}
+        {{ get_component('../atoms/icon/icon', 'external', {
+                icon_classes: 'inline-block relative -top-[2px] mr-[5px] h-[16px] w-[16px] md:h-[20px] md:w-[20px]'
+        }) }}
+    {% endif %}
+    {{ btn.link.title }}
+</a>

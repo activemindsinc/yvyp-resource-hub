@@ -1,0 +1,22 @@
+<div class="-my-[40px] p-[40px] bg-blue-light/90 lg:w-[calc(100%+33px)] xl:w-[calc(100%+21px)] 2xl:w-[calc(100%+85px)] rounded-br-sm">
+    {% set post = get_post(section.section_sidebar_card.post) %}
+    <article class="bg-white rounded-xs shadow-collage">
+        <a
+            href="{{ post.link }}"
+            class="block outline-none hover:outline hover:outline-2 hover:outline-offset-2 hover:outline-green-light/50 transition-all duration-300 linear"
+        >
+            <img
+                class="w-full rounded-t-xs"
+                src="{{ post.image.src('rect-3x2-sm') }}"
+                srcset="{{ post.image.srcset('rect-3x2-sm') }}"
+                sizes="{{ post.image.img_sizes('rect-3x2-sm') }}"
+                alt="{{ post.image.alt }}"
+            >
+
+            <div class="text-grey p-sm">
+                <h3 class="typo-titleSM max-lg:text-[16px] text-pretty line-clamp-4 mb-[4px]">{{ post.title }}</h3>
+                <p class="typo-p2 line-clamp-4">{{ post.excerpt({read_more: false}) }}</p>
+            </div>
+        </a>
+    </article>
+</div>

@@ -1,0 +1,81 @@
+{
+    "key": "group_69b6ff0e5d508",
+    "title": "Video Story Fields",
+    "fields": [
+        {
+            "key": "field_69b6ff0e2caf2",
+            "label": "Subheading",
+            "name": "subheading",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Optionally provide a subheading to use for the page hero. The format is page title in larger text, then a subheading in smaller, lead text. 140 characters limit.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_69c0cd6d6e867",
+            "label": "Video Icon",
+            "name": "video_icon",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "If you want a video icon to show on the Video Story card under the title\/subheading, then select the icon to show. <a href=\"\/wp-content\/themes\/active-minds-2024\/img\/previews\/video-resource-card.png\" target=\"_blank\">Example<\/a>",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "none": "None (Default)",
+                "instagram": "Instagram",
+                "facebook": "Facebook",
+                "youtube": "YouTube",
+                "tiktok": "TikTok"
+            },
+            "default_value": "none",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "allow_in_bindings": 0,
+            "ui": 1,
+            "ajax": 0,
+            "placeholder": "",
+            "create_options": 0,
+            "save_options": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "video-story"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content"
+    ],
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "display_title": "",
+    "modified": 1774532389
+}

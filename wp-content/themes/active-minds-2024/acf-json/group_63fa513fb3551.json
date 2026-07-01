@@ -1,0 +1,84 @@
+{
+    "key": "group_63fa513fb3551",
+    "title": "Helper\/Metadata",
+    "fields": [
+        {
+            "key": "field_63fa5140e939f",
+            "label": "Metadata",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "left",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_63fa5152e93a0",
+            "label": "CSS Classes",
+            "name": "css_classes",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Do <strong>not<\/strong> prepend the period before class names. Tailwind is our CSS framework and as such classes created here may not be applied based on how tailwind works. Ideally, CSS classes here should be used for things like analytics and Google Tag Manager and <strong>not<\/strong> design tweaks.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_63fa51aae93a2",
+            "label": "Element ID",
+            "name": "element_id",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optionally provide the element ID. This is useful if you are trying to create anchor links or add a unique identifier for a given section for tracking events with Google Analytics, etc.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "#",
+            "append": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "post"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": false,
+    "description": "Specify the CSS classes & element ID",
+    "show_in_rest": 0,
+    "modified": 1731513007
+}

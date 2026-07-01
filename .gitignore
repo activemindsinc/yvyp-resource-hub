@@ -1,0 +1,19 @@
+# OS files
+.DS_Store
+
+# IDE / editor config
+.idea/
+.vscode/
+
+# Dependencies (install via composer / npm — not committed)
+node_modules/
+vendor/
+
+# Environment / secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Logs
+*.log

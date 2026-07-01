@@ -1,0 +1,29 @@
+<div>
+    <label class="sr-only" for="{{ search.id|esc_attr }}">
+        {{ _x('Search&hellip;', 'search input label and placeholder', 'am2024')|esc_html }}
+    </label>
+
+    <div class="relative">
+        <input
+            class="typo-p2 w-full h-[66px] pl-md rounded-sm border-blue-medium"
+            id="{{ search.id|esc_attr }}"
+            {% if search.name %}
+            name="{{ search.name|esc_attr }}"
+            {% endif %}
+            placeholder="{{ _x('Search&hellip;', 'search input label and placeholder', 'am2024')|esc_attr }}"
+            type="search"
+            value="{{ search.value|esc_attr }}"
+        />
+
+        <button
+            aria-label="{{ _e('Submit search', 'am2024')|esc_attr }}"
+            class="flex justify-center items-center absolute h-[66px] w-[66px] top-0 right-0"
+            type="submit"
+        >
+            <svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10.3134 19.6518C15.4571 19.6518 19.6269 15.482 19.6269 10.3383C19.6269 5.19467 15.4571 1.0249 10.3134 1.0249C5.16977 1.0249 1 5.19467 1 10.3383C1 15.482 5.16977 19.6518 10.3134 19.6518Z" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M17.4776 16.7861L25 24.3085" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+    </div>
+</div>

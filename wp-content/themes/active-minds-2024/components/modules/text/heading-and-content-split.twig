@@ -1,0 +1,11 @@
+{% if heading.text %}
+    <h{{ heading.level }} class="typo-titleXL {{ heading.color_class }} pb-sm md:pb-md">
+        {{ heading.text }}
+    </h{{ heading.level }}>
+{% endif %}
+
+
+<section class="{{ content.classes }}">
+    <p><strong>{{ content.lead }}</strong></p>
+    {{ content.content }}
+</section>

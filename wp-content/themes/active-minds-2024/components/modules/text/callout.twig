@@ -1,0 +1,77 @@
+{# VARIANT OPTIONS: basic, question, shape-bottom, quote  #}
+<section class="col-span-12 flex flex-col">
+    {# TODO: Mobile styles and testing needed #}
+    {% if variant == "basic" %}
+        <div class="w-full bg-blue-light/90 p-sm lg:p-lg rounded-xs">
+            {% if content.eyebrow %}
+                <p class="typo-label normal-case text-blue-dark mb-xs">{{ content.eyebrow }}</p>
+            {% endif %}
+            <div class="{{ content.wysiwyg_classes }}">{{ content.content }}</div>
+        </div>
+    {% endif %}
+
+    {% if variant == "question" %}
+        {# TODO: This needs a WYSIWYG editor, mostly to allow for linked text within the content. #}
+        <div class="relative self-end w-[calc(100%-40px)] lg:w-full bg-blue-light/90 p-sm lg:p-lg rounded-xs">
+            {{ get_component('../atoms/shape/square/question', '', {
+                classes: 'text-blue-medium w-[120px] h-[120px] absolute top-[10px] -left-[82px] lg:-left-[72px]',
+            }) }}
+            {% if content.eyebrow %}
+                <p class="typo-label normal-case text-blue-dark mb-xs">{{ content.eyebrow }}</p>
+            {% endif %}
+            <div class="{{ content.wysiwyg_classes }}">{{ content.content }}</div>
+        </div>
+    {% endif %}
+
+    {% if variant == "shape-bottom" %}
+        {# TODO: This needs a WYSIWYG editor, mostly to allow for linked text within the content. #}
+        <div class="relative w-full bg-blue-light/90 px-sm pt-sm pb-lg lg:p-xl rounded-xs mb-sm lg:mb-[55px]">
+            {% if content.title %}
+                <p class="typo-titleMD mb-xs">{{ content.title }}</p>
+            {% endif %}
+            <div class="{{ content.wysiwyg_classes }}">{{ content.content }}</div>
+            {{ get_component('../atoms/shape/narrow-rect/curl-2', '', {
+                classes: 'text-blue-medium w-auto h-[60px] lg:h-[80px] absolute -bottom-[38px] lg:-bottom-[55px] right-sm lg:right-md',
+            }) }}
+        </div>
+    {% endif %}
+
+    {% if variant == "quote" %}
+        {% if quote_image %}
+            {% set position_classes = " right-[77px] lg:right-[124px] -rotate-[5deg]" %}
+        {% else %}
+            {% set position_classes = " right-[16px] lg:right-[32px]" %}
+        {% endif %}
+        <div class="bg-blue-light/90 relative w-full px-sm pt-sm pb-lg lg:p-lg rounded-xs {% if quote_image %}mb-lg lg:mb-[90px]{% else %}mb-md lg:mb-[55px]{% endif %}">
+            <div class="{{ content.wysiwyg_classes }} text-grey mb-md">
+                {{ content.content }}
+            </div>
+            <p class="typo-label normal-case text-blue-dark flex flex-row items-center mb-[4px]">
+                <span class="relative border-b-2 border-blue-dark w-sm lg:w-md inline-block mr-xs lg:mr-sm"></span>
+                {{ content.attribution }}
+            </p>
+            {{ get_component('../atoms/shape/square/quotes', '', {
+                classes: 'text-blue-medium w-auto h-[90px] lg:h-[135px] absolute -bottom-[48px] lg:-bottom-[80px]' ~ position_classes,
+            }) }}
+            {% if quote_image %}
+                <img
+                    alt="{{ quote_image.alt }}"
+                    class="h-[80px] xl:h-[120px] w-auto border-0 rounded-sm absolute -bottom-[48px] lg:-bottom-[88px] right-[16px] lg:right-[32px]"
+                    src="{{ quote_image.src('thumbnail') }}"
+                    srcset="{{ quote_image.srcset() }}"
+                    sizes="{{ quote_image.img_sizes() }}"
+                >
+            {% endif %}
+        </div>
+    {% endif %}
+
+    {# Variant used for staff persona template #}
+    {% if variant == "response" %}
+        <div class="w-full bg-blue-light/90 p-sm lg:p-lg rounded-xs {{ classes }}">
+            {% if content.eyebrow %}
+                <p class="typo-label text-blue-dark mb-xs">{{ content.eyebrow }}</p>
+            {% endif %}
+            <div class="{{ content.wysiwyg_classes }}">{{ content.content }}</div>
+        </div>
+    {% endif %}
+</section>

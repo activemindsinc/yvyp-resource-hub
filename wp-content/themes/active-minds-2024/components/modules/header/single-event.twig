@@ -1,0 +1,18 @@
+<header class="py-[40px] bg-white md:bg-green-light/50">
+    <div class="container grid-std">
+        <section class="col-span-12 md:col-span-6 flex flex-col justify-center gap-xs text-gray order-2 md:order-1">
+            <p class="typo-label text-blue-medium">{{ event.eyebrow }}</p>
+            <h1 class="typo-titleLG text-pretty">{{ event.title }}</h1>
+            <p class="typo-p1 text-pretty">{{ event.short_description }}</p>
+        </section>
+        <section class="col-span-12 md:col-span-6 max-md:mb-[40px] rounded-xs shadow-collage order-1 md:order-2">
+            <img
+                class="object-cover w-full h-auto rounded-xs inline-block"
+                src="{{ event.image.src('sq-md') }}"
+                srcset="{{ event.image.srcset('sq-md') }}"
+                sizes="{{ event.image.img_sizes('sq-md') }}"
+                alt="{{ event.image.alt }}"
+            >
+        </section>
+    </div>
+</header>

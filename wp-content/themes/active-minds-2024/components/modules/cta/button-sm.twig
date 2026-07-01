@@ -1,0 +1,27 @@
+<a
+    class="
+        button-sm
+        link
+        link-button
+        inline-block typo-btnSM
+        py-[4px] px-sm md:py-xs md:px-md rounded-sm
+        {{ btn.color_classes }} transition-all duration-300 ease-in-out
+        "
+    href="{{ btn.link.url }}"
+    target="{{ btn.link.target }}"
+    {% if btn.link.force_download %} download {% endif %}
+>
+    {% if btn.link.is_external %}
+        {{ get_component('../atoms/icon/icon', 'external', {
+            icon_classes: 'inline-block relative -top-[2px] mr-[5px] h-[16px] w-[16px] md:h-[18px] md:w-[18px]'
+        }) }}
+    {% endif %}
+
+    {% if btn.link.is_download %}
+        {{ get_component('../atoms/icon/icon', 'download', {
+            icon_classes: 'inline-block relative -top-[2px] mr-[5px] h-[16px] w-[16px] md:h-[18px] md:w-[18px]'
+        }) }}
+    {% endif %}
+
+    {{ btn.link.title }}
+</a>

@@ -1,0 +1,42 @@
+<a
+    class="card resource-card link link-card relative h-[305px] md:h-[400px] min-w-[245px] max-w-[500px] sm:max-w-[263px] md:max-w-[359px] lg:max-w-[314px] xl:max-w-[364px] flex flex-col justify-end gap-xs p-sm overflow-hidden rounded-sm ignore-in-content-outline {{ card.classes }}"
+    href="{{ card.url }}"
+>
+    <img
+        class="min-h-[305px] md:min-h-[400px] min-w-[100%] object-cover absolute top-0 left-0 rounded-sm z-10 {{ card.background.classes }}"
+        alt="" {# empty alt for decorative image #}
+        {% if card.background.image_url %}
+        src="{{ card.background.image_url }}"
+        {% else %}
+        sizes="{{ card.background.image.img_sizes('sq-md') }}"
+        src="{{ card.background.image.src('sq-md') }}"
+        srcset="{{ card.background.image.srcset('sq-md') }}"
+        {% endif %}
+    >
+
+    <div class="mb-lg lg:mb-xl bg-white p-sm rounded-sm flex flex-col gap-xs shadow-collage z-20">
+        <h{{ card.heading_level }} id="{{ card.heading_id }}" class="typo-titleSM{% if card.description %} line-clamp-3{% endif %}">
+            {{ card.title }}
+        </h{{ card.heading_level }}>
+
+        {% if card.description %}
+            <p class="typo-p2 line-clamp-5">{{ card.description }}</p>
+        {% endif %}
+    </div>
+
+    <div class="flex z-20 gap-xs items-center absolute bottom-sm left-sm">
+        {% for term in card.terms %}
+            {{ get_component('../atoms/pill/pill', '', {
+                color_classes: 'bg-white/75',
+                text: term,
+             }) }}
+        {% endfor %}
+
+        {% for icon in card.icons %}
+            {{ get_component('../atoms/pill/pill', '', {
+                color_classes: 'bg-white/75',
+                icon,
+             }) }}
+        {% endfor%}
+    </div>
+</a>

@@ -1,0 +1,46 @@
+<h{{ heading.level }} class="typo-titleXL text-blue-dark col-span-12 mb-lg">{{ heading.text }}</h{{ heading.level }}>
+
+<section class="grid-std gap-sm md:gap-lg ignore-in-content-outline">
+    {# TODO: Connect to custom taxonomy term #}
+    {# TODO: connect to persona associated with post #}
+    {{ get_component('card/blog-card', 'featured', {
+        post: {
+            title: featured_post.title,
+            excerpt: featured_post.excerpt({ read_more: false }),
+            link: featured_post.link,
+            image: featured_post.image,
+            primary_term: featured_post.primary_term,
+            author_name: post.author_name,
+            author_photo: post.author_photo,
+            pill_text: __('Featured Post'),
+        }
+
+    }) }}
+    <div class="col-span-12 md:col-span-7 flex flex-col items-center justify-start md:gap-lg">
+        <div class="max-md:hidden flex flex-col items-center justify-start gap-sm md:gap-lg">
+            {% for post in secondary_posts %}
+                {{ get_component('card/blog-card', '', {
+                    post: {
+                        title: post.title,
+                        excerpt: post.excerpt({ read_more: false }),
+                        link: post.link,
+                        image: post.image,
+                        primary_term: post.primary_term,
+                    }
+
+                }) }}
+            {% endfor %}
+        </div>
+
+        {{ get_component('cta/button', 'text-highlight', {
+            btn: {
+                color_classes: 'text-gray',
+                link: {
+                    url: blog_link.url,
+                    target: '_self',
+                    title: blog_link.title,
+                }
+            }
+        }) }}
+    </div>
+</section>

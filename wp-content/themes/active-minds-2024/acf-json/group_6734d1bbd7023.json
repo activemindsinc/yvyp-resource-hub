@@ -1,0 +1,59 @@
+{
+    "key": "group_6734d1bbd7023",
+    "title": "Helper\/Wide Rect Shape (No Tab)",
+    "fields": [
+        {
+            "key": "field_6734d1bbdc3e7",
+            "label": "Wide Rect Shape",
+            "name": "wide_rect_shape",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "All icons can be previewed in your design system.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "curly": "curly",
+                "dots": "dots",
+                "down-arrow": "down-arrow",
+                "squiggle-1": "squiggle-1",
+                "squiggle-2": "squiggle-2",
+                "squiggle-3": "squiggle-3",
+                "underline": "underline",
+                "underline-2": "underline-2",
+                "wiggle-arrow": "wiggle-arrow"
+            },
+            "default_value": "curly",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "allow_in_bindings": 1,
+            "ui": 1,
+            "ajax": 0,
+            "placeholder": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "post"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": false,
+    "description": "Manages content container width for given components",
+    "show_in_rest": 0,
+    "modified": 1731519839
+}

@@ -1,0 +1,513 @@
+{
+    "key": "group_66044bd92a19f",
+    "title": "PB\/Header\/Highlighted Heading",
+    "fields": [
+        {
+            "key": "field_6729a62fb73b0",
+            "label": "Variant",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "left",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_6729a638b73b1",
+            "label": "Variant",
+            "name": "variant",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "inline": "Inline (Supports container settings)",
+                "hero": "Hero (Full-width background, no container support)",
+                "hero-with-image": "Hero with image"
+            },
+            "default_value": "inline",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "allow_in_bindings": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_6729a68261f4c",
+            "label": "Preview - Inline",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_6729a638b73b1",
+                        "operator": "==",
+                        "value": "inline"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "<img class=\"component-preview\" src=\"\/wp-content\/themes\/active-minds-2024\/img\/component-previews\/header\/highlighted-heading-inline.png\" alt=\"\">",
+            "new_lines": "br",
+            "esc_html": 0
+        },
+        {
+            "key": "field_6729a6d39b91a",
+            "label": "Preview - Hero",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_6729a638b73b1",
+                        "operator": "==",
+                        "value": "hero"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "<img class=\"component-preview\" src=\"\/wp-content\/themes\/active-minds-2024\/img\/component-previews\/header\/highlighted-heading-hero.png\" alt=\"\">",
+            "new_lines": "br",
+            "esc_html": 0
+        },
+        {
+            "key": "field_6729c0992f5fb",
+            "label": "Preview - Hero With Image",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_6729a638b73b1",
+                        "operator": "==",
+                        "value": "hero-with-image"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "<img class=\"component-preview\" src=\"\/wp-content\/themes\/active-minds-2024\/img\/component-previews\/header\/highlighted-heading-hero-with-image.png\" alt=\"\">",
+            "new_lines": "br",
+            "esc_html": 0
+        },
+        {
+            "key": "field_6729c3c75ddd6",
+            "label": "Image & Shape",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "left",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_67071c9cb4833",
+            "label": "Shape",
+            "name": "narrow_rect_shape",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "Select the shape type. The color will be determined based on the background color of the heading.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_6734d1da7cde2"
+            ],
+            "display": "seamless",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 0
+        },
+        {
+            "key": "field_6729c3d45ddd7",
+            "label": "Image",
+            "name": "image",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Upload a rectangular image at a 3:1 ratio, recommended 1500x500 minimum.",
+            "required": 1,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_6729a638b73b1",
+                        "operator": "==",
+                        "value": "hero-with-image"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "",
+            "allow_in_bindings": 1,
+            "preview_size": "rect-3x1-sm"
+        },
+        {
+            "key": "field_66044bd936b57",
+            "label": "Copy",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "left",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_6729a7189b91b",
+            "label": "Background Color",
+            "name": "hero_background_color",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Specify the background color. The text color and shape color will be determined by this value.",
+            "required": 1,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_6729a638b73b1",
+                        "operator": "==",
+                        "value": "hero"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "bg-blue-light": "<span class='color-square bg-blue-light'>&nbsp;<\/span> Light Blue",
+                "bg-blue-medium": "<span class='color-square bg-blue-medium'>&nbsp;<\/span> Medium Blue"
+            },
+            "default_value": "bg-blue-medium",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "allow_in_bindings": 1,
+            "ui": 1,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_6729c1a256597",
+            "label": "Background Color",
+            "name": "hero_with_image_background_color",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Specify the background color. The text color and shape color will be determined by this value.",
+            "required": 1,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_6729a638b73b1",
+                        "operator": "==",
+                        "value": "hero-with-image"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "bg-white": "<span class='color-square bg-white'>&nbsp;<\/span> White",
+                "bg-blue-light\/50": "<span class='color-square bg-blue-light\/50'>&nbsp;<\/span> Light Blue (50%)"
+            },
+            "default_value": "bg-white",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "allow_in_bindings": 1,
+            "ui": 1,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_67071a6ab4831",
+            "label": "Heading Background Color",
+            "name": "heading_background_color",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Specify the background color. The text color and shape color will be determined by this value.",
+            "required": 1,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_6729a638b73b1",
+                        "operator": "==",
+                        "value": "inline"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "bg-green-light": "<span class='color-square bg-green-light'>&nbsp;<\/span> Light Green",
+                "bg-blue-light": "<span class='color-square bg-blue-light'>&nbsp;<\/span> Light Blue",
+                "bg-blue-dark": "<span class='color-square bg-blue-dark'>&nbsp;<\/span> Dark Blue"
+            },
+            "default_value": "bg-blue-dark",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "allow_in_bindings": 1,
+            "ui": 1,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_66044bd936ba1",
+            "label": "Heading Text",
+            "name": "heading_text",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Specify the copy of the heading",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_67071a45b4830",
+            "label": "Heading Level",
+            "name": "heading_level",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Specify the heading level. In general, h1 should be used for the top of the page, and then h2 section titles. Use h3 and h4 for subsections. The font-size will not adjust, just the semantic markup for parsing by Google\/SEO.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "1": "h1",
+                "2": "h2",
+                "3": "h3",
+                "4": "h4"
+            },
+            "default_value": 2,
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "allow_in_bindings": 1,
+            "ui": 1,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_67072a96a449d",
+            "label": "Lead Content",
+            "name": "content",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Optionally provide some copy to show underneath the heading. If omitted, this section will also be omitted. This will use lead text formatting.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": "br"
+        },
+        {
+            "key": "field_67fd153de7e13",
+            "label": "Rich Text Content",
+            "name": "content_wysiwyg",
+            "aria-label": "",
+            "type": "wysiwyg",
+            "instructions": "Optionally provide some copy to show underneath the heading. If omitted, this section will also be omitted",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_6729a638b73b1",
+                        "operator": "==",
+                        "value": "inline"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "tabs": "all",
+            "toolbar": "basic",
+            "media_upload": 0,
+            "delay": 0
+        },
+        {
+            "key": "field_66044bd936c1f",
+            "label": "Container",
+            "name": "container_clone",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_670738bac29ab"
+            ],
+            "display": "seamless",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 0
+        },
+        {
+            "key": "field_670d1e1312621",
+            "label": "Spacing",
+            "name": "spacing_clone",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_670d22808f3cb"
+            ],
+            "display": "seamless",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 0
+        },
+        {
+            "key": "field_66044bd936c5d",
+            "label": "Metadata",
+            "name": "metadata_clone",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_63fa513fb3551"
+            ],
+            "display": "seamless",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "post"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": false,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1744639431
+}

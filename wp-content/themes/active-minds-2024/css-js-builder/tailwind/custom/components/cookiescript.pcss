@@ -1,0 +1,8 @@
+.cookiescriptlogo { fill: #fff; }
+
+/* hide the badge on mobile unless we're on the privacy policy page because it overlaps with footer elements */
+@media (max-width: 575px) {
+    body:not(.privacy-policy) {
+        #cookiescript_badge { display: none; }
+    }
+}

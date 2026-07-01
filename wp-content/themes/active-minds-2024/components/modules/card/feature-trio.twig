@@ -1,0 +1,39 @@
+<section class="py-xl lg:py-[80px] bg-blue-light/50 ignore-in-content-outline">
+    <div class="container">
+        <h{{ heading.level }} class="typo-titleXL text-blue-dark mb-md md:mb-lg">{{ heading.text }}</h{{ heading.level }}>
+
+        <div class="grid-std gap-sm lg:gap-lg">
+            <section class="col-span-12 md:col-span-6">
+                {{ get_component('card/feature-card', 'overlay', {
+                    card: {
+                        bg_classes: primary_card.background_color,
+                        color_classes: primary_card.text_color,
+                        eyebrow_classes: 'text-gray bg-green-light',
+                        image: primary_card.background_image,
+                        eyebrow: primary_card.eyebrow_text,
+                        title: primary_card.title,
+                        content: primary_card.content,
+                        link: primary_card.link
+                    }
+                }) }}
+            </section>
+
+            <section class="col-span-12 md:col-span-6 flex flex-col gap-sm md:gap-lg">
+                {% for card in secondary_cards %}
+                    {{ get_component('card/feature-card', '', {
+                        card: {
+                            bg_classes: card.background_color,
+                            color_classes: card.text_color,
+                            eyebrow_classes: card.eyebrow_classes,
+                            image: card.background_image,
+                            eyebrow: card.eyebrow_text,
+                            title: card.title,
+                            content: card.content,
+                            link: card.link
+                        }
+                    }) }}
+                {% endfor %}
+            </section>
+        </div>
+    </div>
+</section>

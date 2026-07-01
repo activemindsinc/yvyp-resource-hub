@@ -1,0 +1,106 @@
+{% if background.stack_image_mobile %}
+    <img
+        class="object-cover w-full h-[200px] md:hidden"
+        src="{{ background.mobile_image.src('rect-16x9-sm') }}"
+        srcset="{{ background.mobile_image.srcset }}"
+        sizes="{{ background.mobile_image.img_sizes }}"
+        alt="{{ background.mobile_image.alt }}"
+    >
+{% endif %}
+
+<div class="relative z-0">
+    <div class="z-10 absolute top-0 left-0 h-full w-full {{ background.bg_class }}"></div>
+    <div
+        class="
+            absolute top-0 left-0 z-0 w-full h-full
+            {% if background.stack_image_mobile %} hidden md:flex {% else %} flex {% endif %}
+        "
+    >
+        <img
+            class="object-cover w-full h-full grayscale {% if background.has_mobile_image %} hidden md:inline-block {% endif %}"
+            src="{{ background.desktop_image.src('rect-3x1-lg') }}"
+            srcset="{{ background.desktop_image.srcset }}"
+            sizes="{{ background.desktop_image.img_sizes }}"
+            alt="{{ background.desktop_image.alt }}"
+        >
+
+        {% if background.has_mobile_image %}
+            <img
+                class="object-cover w-full h-full grayscale inline-block md:hidden"
+                src="{{ background.mobile_image.src('rect-3x1-md') }}"
+                srcset="{{ background.mobile_image.srcset }}"
+                sizes="{{ background.mobile_image.img_sizes }}"
+                alt="{{ background.mobile_image.alt }}"
+            >
+        {% endif %}
+    </div>
+
+    {# different variants need different classes of padding #}
+    {% set classes = "" %}
+    {% if variant == "split" %}
+        {% set classes = "py-[80px] lg:py-[120px]" %}
+    {% else %}
+        {% set classes = "" %}
+        {% if background.stack_image_mobile %}
+            {% set classes = "pt-[40px] md:pt-[120px]" %}
+        {% else %}
+            {% set classes = "pt-[120px]" %}
+        {% endif %}
+        {% set classes = classes ~ " md:pt-[160px] pb-[40px] md:pb-[80px]" %}
+    {% endif %}
+    <section class="container relative {{ classes }} z-10">
+
+        <div class="grid-std">
+
+            <div class="{% if variant != "split" %} col-span-12 lg:col-span-10 {% else %} col-span-12 {% endif %}">
+                {% if variant == "split" %}
+                    <div class="flex flex-col lg:flex-row w-full gap-[40px] lg:gap-[80px]">
+                        <div class="w-[300px] max-w-full grow-0 shrink-0">
+                            <img
+                                    class="object-fit w-full max-w-[300px] h-auto aspect-[2/1]"
+                                    src="{{ split_column_image.src('rect-2x1-md') }}"
+                                    srcset="{{ split_column_image.srcset('rect-2x1-md') }}"
+                                    sizes="{{ split_column_image.img_sizes('rect-2x1-md') }}"
+                                    alt="{{ split_column_image.alt }}"
+                            >
+                        </div>
+                        <div class="w-full lg:w-[calc(100%-300px-80px)]">
+                {% endif %}
+
+                            {% if variant != "quotation" %}
+                                <div class="flex flex-col gap-[4px]">
+                                    <h{{ heading.level }} class="{{ heading.classes }}">
+                                        {{ heading.text }}
+                                    </h{{ heading.level }}>
+
+                                    <div class="{{ content.classes }}">
+                                        {{ content.content }}
+                                    </div>
+                                </div>
+                            {% else %}
+                                <blockquote class="flex flex-col gap-sm md:gap-md {{ quotation.classes }}">
+                                    <p class="typo-quote">{{ quotation.quotation }}</p>
+                                    <cite class="inline-block typo-label">&mdash; {{ quotation.attribution }}</cite>
+                                </blockquote>
+                            {% endif %}
+
+
+                            {% if cta.link %}
+                                <div class="mt-lg">
+                                    {{ get_component('cta/button', 'md', {
+                                        btn: {
+                                            color_classes: cta.color_classes,
+                                            link: cta.link,
+                                        }
+                                    }) }}
+                                </div>
+                            {% endif %}
+
+                {% if variant == "split" %}
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+</div>

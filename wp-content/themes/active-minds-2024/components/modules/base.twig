@@ -1,0 +1,13 @@
+<article
+    {% if element_id %} id="{{ element_id }}" {% endif %}
+    class="{{ nested_component_name }} {{ spacing.padding_top }} {{  spacing.padding_bottom }} {{ spacing.margin_bottom }} {{ css_classes }}"
+    {% for attr, value in component_attrs %}
+    {{ attr }}="{{ value }}"
+    {% endfor %}
+>
+    <div class="{{ container.outer_classes }}">
+        <div class="{{ container.inner_classes }}">
+            {{ nested_component }}
+        </div>
+    </div>
+</article>

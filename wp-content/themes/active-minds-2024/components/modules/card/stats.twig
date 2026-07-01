@@ -1,0 +1,14 @@
+<div class="grid-std gap-lg py-[40px] ignore-in-content-outline">
+    {% for stat in stats %}
+        {{ get_component("card/stat-card", variant, {
+            bg_class: stat.background_color,
+            color_class: stat.text_color,
+            desc: stat.content,
+            desc_first: false,
+            label: stat.eyebrow_text,
+            label_class: stat.text_color,
+            stat: stat.title,
+            stat_class: stat.title_color ~ " typo-titleXL",
+        }) }}
+    {% endfor %}
+</div>

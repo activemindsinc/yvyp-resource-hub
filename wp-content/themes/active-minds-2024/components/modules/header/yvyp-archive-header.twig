@@ -1,0 +1,26 @@
+<header class="header yvyp-archive-header container mt-[40px] mb-[40px] lg:mt-[120px] lg:mb-[80px]">
+    <div class="w-full flex flex-col md:flex-row md:justify-between md:items-center gap-[16px] md:gap-[40px]">
+        {% if breadcrumbs %}
+            <section class="breadcrumbs flex gap-[10px] uppercase typo-label order-2 md:order-1 md:my-auto items-center">
+                {% for item in breadcrumbs %}
+                    <a href="{{ item.url }}" class="link link-breadcrumb link-item-{{ loop.index }} inline-block hover:underline text-gray hover:text-blue">{{ item.title }}</a>
+                    {% if not loop.last %}
+                        {{ get_component('../atoms/icon/icon', 'thick-right-chevron',
+                            { icon_classes: 'text-gray-light opacity-75' }
+                        ) }}
+                    {% endif %}
+                {% endfor %}
+            </section>
+        {% endif %}
+
+        <section class="order-1 md:order-2 shrink-0 grow text-right">
+            <img
+                class="w-full md:w-[160px] h-auto max-w-[260px] md:ml-auto mb-[16px] md:mb-0"
+                alt="{{ breadcrumb_yvyp_logo.alt }}"
+                sizes="{{ breadcrumb_yvyp_logo.img_sizes('rect-2x1-md') }}"
+                src="{{ breadcrumb_yvyp_logo.src('rect-2x1-md') }}"
+                srcset="{{ breadcrumb_yvyp_logo.srcset('rect-2x1-md') }}"
+            >
+        </section>
+    </div>
+</header>

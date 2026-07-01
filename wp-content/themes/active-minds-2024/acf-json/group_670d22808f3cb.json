@@ -1,0 +1,128 @@
+{
+    "key": "group_670d22808f3cb",
+    "title": "Helper\/Spacing",
+    "fields": [
+        {
+            "key": "field_670d228095d53",
+            "label": "Spacing",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "left",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_671965eb09344",
+            "label": "Spacing (v1)",
+            "name": "spacing_v1",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_67196597eaee1",
+                    "label": "Padding Bottom",
+                    "name": "padding_bottom",
+                    "aria-label": "",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "pb-0": "None (0px)",
+                        "pb-[32px] lg:pb-[40px]": "32px (mobile) \/ 40px (desktop)",
+                        "auto": "Default &ndash; 40px (mobile) \/ 40px (desktop)",
+                        "pb-[40px] lg:pb-[80px]": "40px (mobile) \/ 80px (desktop)",
+                        "pb-[80px] lg:pb-[120px]": "80px (mobile) \/ 120px (desktop)",
+                        "pb-[80px] lg:pb-[160px]": "80px (mobile) \/ 160px (desktop)"
+                    },
+                    "default_value": "auto",
+                    "return_format": "value",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "allow_in_bindings": 1,
+                    "ui": 1,
+                    "ajax": 0,
+                    "placeholder": "",
+                    "create_options": 0,
+                    "save_options": 0
+                },
+                {
+                    "key": "field_6712bd4782b41",
+                    "label": "Margin Bottom",
+                    "name": "margin_bottom",
+                    "aria-label": "",
+                    "type": "select",
+                    "instructions": "Add margin bottom if this is the final component within a section. If you wish to override this, specify \"no margin.\" Auto is 0px and so is no margin, but setting \"auto\" allows to update this easily in the future globally throughout the site, whereas \"no margin\" will always force this component to have no margin bottom.",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "auto": "Default &ndash; (0px)",
+                        "mb-section-break": "Section Break v1 &ndash; 40px (Mobile) \/ 40px (Desktop)",
+                        "mb-section-break-v2": "Section Break v2 &ndash; 32px (Mobile) \/ 40px (Desktop)",
+                        "mb-0": "No margin (0px)",
+                        "mb-[40px] lg:mb-[80px]": "40px (mobile) \/ 80px (desktop)",
+                        "mb-[80px] lg:mb-[120px]": "80px (mobile) \/ 120px (desktop)"
+                    },
+                    "default_value": "auto",
+                    "return_format": "",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "allow_in_bindings": 1,
+                    "ui": 1,
+                    "ajax": 0,
+                    "placeholder": "",
+                    "create_options": 0,
+                    "save_options": 0
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "post"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": false,
+    "description": "Manage the spacing between components",
+    "show_in_rest": 0,
+    "display_title": "",
+    "modified": 1774636601
+}

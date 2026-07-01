@@ -1,0 +1,21 @@
+{# TODO: Refactor to allow LINK to be optional, depending on controller and uses desired. #}
+{# TODO: Determine whether other bg_colors will ever be used for these overlays; refactor accordingly with tailwind classes for linear gradients #}
+<a class="card feature-card-overlay link link-card {{ card.bg_classes }} flex h-full relative rounded-xs shadow-collage ignore-in-content-outline" href="{{ card.link.url }}" target="{{ card.link.target }}">
+    <img
+            class="absolute top-0 left-0 z-0 object-cover w-full h-1/2 rounded-xs"
+            alt="{{ card.image.alt }}"
+            sizes="{{ card.image.img_sizes('rect-3x2-md') }}"
+            src="{{ card.image.src('rect-3x2-md') }}"
+            srcset="{{ card.image.srcset('rect-3x2-md') }}"
+    >
+    <section class="flex flex-col justify-between h-full relative rounded-xs {{ card.color_classes }} p-md z-10 bg-gradient-to-t from-blue-dark via-blue-dark">
+        {{ get_component('../atoms/pill/pill', '', {
+            color_classes: card.eyebrow_classes ~ ' font-bold',
+            text: card.eyebrow,
+        }) }}
+        <div>
+            <h3 class="typo-titleLG mb-[4px] mt-[160px]">{{ card.title }}</h3>
+            <p class="typo-p1">{{ card.content }}</p>
+        </div>
+    </section>
+</a>

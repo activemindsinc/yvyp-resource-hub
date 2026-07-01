@@ -1,0 +1,23 @@
+{% if heading.text %}
+    <h{{ heading.level }} class="typo-titleMD text-blue-dark mb-md">{{ heading.text }}</h{{ heading.level }}>
+{% endif %}
+
+{% if content %}
+    <div class="{{ wysiwyg_classes }} mb-md">
+        {{ content }}
+    </div>
+{% endif %}
+
+{% if terms is not empty %}
+    <section class="flex flex-row flex-wrap gap-y-xs gap-x-md lg:gap-x-lg">
+        {% for topic in terms %}
+            <div>
+                {{ get_component('../atoms/pill/pill', '', {
+                    color_classes: 'bg-blue-light hover:bg-blue-dark hover:text-white',
+                    link: topic.link,
+                    text: topic.term.name,
+                }) }}
+            </div>
+        {% endfor %}
+    </section>
+{% endif %}

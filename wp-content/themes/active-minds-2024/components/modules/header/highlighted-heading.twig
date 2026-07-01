@@ -1,0 +1,25 @@
+<header class="relative z-0">
+    <div class="absolute top-0 right-0 z-0 w-full flex justify-end">
+        {{ get_component('../atoms/shape/narrow-rect/' ~ shape.type, '', {
+            classes: shape.color ~ ' w-[240px] h-[80px] lg:w-[320px] lg:h-[107px]',
+        }) }}
+    </div>
+
+    <div class="relative pt-[55px] md:pt-[80px] z-10">
+        <h{{ heading.level }} class="typo-titleXL {{ heading.bg_class }} {{ heading.color_class }} py-xs px-sm md:py-sm md:px-md  rounded-sm">
+            {{ heading.text }}
+        </h{{ heading.level }}>
+    </div>
+</header>
+
+{% if content.content %}
+    <section class="typo-lead mt-md">
+        {{ content.content }}
+    </section>
+{% endif %}
+
+{% if content_wysiwyg.content_wysiwyg %}
+    <section class="{{ content_wysiwyg.classes }} mt-md">
+        {{ content_wysiwyg.content_wysiwyg }}
+    </section>
+{% endif %}
